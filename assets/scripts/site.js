@@ -227,19 +227,10 @@
   paintCount();
   gsap.timeline({ scrollTrigger: { trigger: ".sf", start: "top 60%", end: "top top", scrub: .6 } })
     .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0);
-  const kpis = $$(".kpi b[data-to]").map((b) => ({ b, to: +b.dataset.to, suf: b.dataset.suffix || "", v: 0 }));
-  const paintKpis = () => kpis.forEach((k) => k.b.textContent = k.suf ? `${Math.round(k.v)}${k.suf}` : `S/ ${Math.round(k.v).toLocaleString("en-US")}`);
-  paintKpis();
-  const sfBars = $$(".bars i, .cats i, .meter i");
-  sfBars.forEach((i) => i.style.setProperty("--f", 0));
-  gsap.set(".np-db tbody tr", { opacity: 0, y: 8 });
-  const sfTl = scrub(".sf").to({}, { duration: 10 })
-    .fromTo(".np", { y: () => innerHeight * .32 }, { y: 0, duration: 4, ease: "power2.out" }, 0);
-  kpis.forEach((k, i) => sfTl.to(k, { v: k.to, duration: 2.2, ease: "power2.out", onUpdate: paintKpis }, 1 + i * .25));
-  sfTl.to(sfBars, { "--f": 1, duration: 1.6, stagger: .12, ease: "expo.out" }, 2.6)
-    .to(".np-db tbody tr", { opacity: 1, y: 0, duration: .8, stagger: .25, ease: "expo.out" }, 5)
-    .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.4)
-    .to(".np", { y: () => -Math.max(0, $(".np").offsetHeight - ($(".sf .pin").clientHeight - $(".np").offsetTop)), duration: 3, ease: "power1.inOut" }, 6.6);
+  scrub(".sf").to({}, { duration: 10 })
+    .fromTo(".sf-shot", { y: () => innerHeight * .35, rotate: 3, scale: .92 }, { y: 0, rotate: -2, scale: 1, duration: 4, ease: "power2.out" }, 0)
+    .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.2)
+    .to(".sf-shot", { y: () => -$(".sf-shot").offsetTop + innerHeight * .1, scale: 1.06, duration: 3.4, ease: "power1.inOut" }, 6.2);
 
   /* 2 · Growth: captura → asistente → Mac */
   const dim = small ? 0 : .28;
