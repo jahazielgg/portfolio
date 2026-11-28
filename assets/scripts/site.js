@@ -220,14 +220,26 @@
         { scale: .93, borderRadius: 32, ease: "power1.in", duration: 1, immediateRender: false }, 0);
   });
 
-  /* 1 · Smart Finance: el contador sube mientras la carta se acomoda */
+  /* 1 · Smart Finance: la página sube y el panel se arma con el scroll */
   const sfCount = $("[data-count]"), sfState = { n: 0 };
-  const paintCount = () => { const n = Math.round(sfState.n); sfCount.textContent = n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : n; };
+  const fmt = (n) => n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : String(n);
+  const paintCount = () => sfCount.textContent = fmt(Math.round(sfState.n));
   paintCount();
   gsap.timeline({ scrollTrigger: { trigger: ".sf", start: "top 60%", end: "top top", scrub: .6 } })
-    .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0)
-    .fromTo(".sf-shot", { y: 120, rotate: 4 }, { y: 0, rotate: -3, ease: "power2.out" }, 0);
-  scrub(".sf").to({}, { duration: 10 }).to(".sf-shot", { y: -40, duration: 10 }, 0);
+    .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0);
+  const kpis = $$(".kpi b[data-to]").map((b) => ({ b, to: +b.dataset.to, suf: b.dataset.suffix || "", v: 0 }));
+  const paintKpis = () => kpis.forEach((k) => k.b.textContent = k.suf ? `${Math.round(k.v)}${k.suf}` : `S/ ${Math.round(k.v).toLocaleString("en-US")}`);
+  paintKpis();
+  const sfBars = $$(".bars i, .cats i, .meter i");
+  sfBars.forEach((i) => i.style.setProperty("--f", 0));
+  gsap.set(".np-db tbody tr", { opacity: 0, y: 8 });
+  const sfTl = scrub(".sf").to({}, { duration: 10 })
+    .fromTo(".np", { y: () => innerHeight * .32 }, { y: 0, duration: 4, ease: "power2.out" }, 0);
+  kpis.forEach((k, i) => sfTl.to(k, { v: k.to, duration: 2.2, ease: "power2.out", onUpdate: paintKpis }, 1 + i * .25));
+  sfTl.to(sfBars, { "--f": 1, duration: 1.6, stagger: .12, ease: "expo.out" }, 2.6)
+    .to(".np-db tbody tr", { opacity: 1, y: 0, duration: .8, stagger: .25, ease: "expo.out" }, 5)
+    .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.4)
+    .to(".np", { y: () => -Math.max(0, $(".np").offsetHeight - ($(".sf .pin").clientHeight - $(".np").offsetTop)), duration: 3, ease: "power1.inOut" }, 6.6);
 
   /* 2 · Growth: captura → asistente → Mac */
   const dim = small ? 0 : .28;
@@ -239,7 +251,6 @@
   const typing = { n: 0 };
   scrub(".gr").to({}, { duration: 10 })
     .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
-    .to(".phone>img", { scale: 1.02, duration: 1 }, .4)
     .to(".b1", { opacity: dim, duration: .4 }, 2.8)
     .to(".b2", { opacity: 1, duration: .4 }, 2.9)
     .to(".chat .q", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3)

@@ -24,34 +24,77 @@
 <!-- HERO: el nombre y el índice -->
 <section class="hero" id="inicio">
   <div class="hero-in">
-    <p class="hero-where">Lima, Perú</p>
     <h1 class="hero-name"><span class="ln"><span>Jahaziel</span></span><span class="ln"><span>Guerra</span></span></h1>
-    <p class="hero-line">Ingeniero de software. Hago productos de principio a fin y los publico. El último, <em>Growth</em>, está en el App Store y en la Mac.</p>
+    <p class="hero-line">Ingeniero de software en Lima. Hago productos de principio a fin y los publico. El último, <em>Growth</em>, está en el App Store y en la Mac.</p>
     <p class="hero-day">Trabajo en la Mesa de Distribución FX de Interbank y estudio Ingeniería de Software en la UPC.</p>
   </div>
   <nav class="index" aria-label="Proyectos">
-    <a href="#smart-finance"><span>Smart Finance</span><small>La plantilla que empezó todo</small></a>
-    <a href="#growth"><span>Growth</span><small>iPhone y Mac, hecha por mí</small></a>
+    <a href="#smart-finance"><span>Smart Finance</span><small>Plantilla de Notion, 2.200 ventas</small></a>
+    <a href="#growth"><span>Growth</span><small>App para iPhone y Mac</small></a>
     <a href="#rumbo"><span>Rumbo</span><small>Planos que se vuelven rutas</small></a>
-    <a href="#inclutalk"><span>IncluTalk</span><small>1.er puesto, Build with Gemma</small></a>
+    <a href="#inclutalk"><span>IncluTalk</span><small>1.er puesto en Build with Gemma</small></a>
     <a href="#gemelo"><span>Gemelo digital</span><small>Investigación en curso</small></a>
   </nav>
 </section>
 
 <main>
 
-<!-- 1 · SMART FINANCE -->
+<!-- 1 · SMART FINANCE: una página de Notion que se arma sola -->
 <section class="sc sf" id="smart-finance">
   <div class="pin">
-    <div class="sf-copy">
-      <p class="kicker">Antes de Growth</p>
-      <h2 class="sf-title">Una plantilla de Notion para ordenar tu plata.</h2>
-      <p class="sf-count" aria-label="2.200 ventas"><b data-count="2200">2.200</b><span>ventas</span></p>
-      <p class="sf-line">La vendí a unos 8 dólares, con videos en TikTok, y llegó a facturar cerca de US$ 18.000. Growth nació de ahí.</p>
+    <h2 class="sf-title">Antes de la app hice una plantilla de Notion para ordenar la plata. La compraron <em data-count>2.200</em> personas.</h2>
+    <div class="sf-note">
+      <p>La vendí en Gumroad a unos 8 dólares, con videos en TikTok, y llegó a cerca de US$ 18.000. Growth nació de ahí.</p>
+      <dl class="stack">
+        <div><dt>Notion</dt><dd>bases relacionadas, fórmulas y rollups</dd></div>
+        <div><dt>Gumroad</dt><dd>cobro y entrega</dd></div>
+        <div><dt>TikTok</dt><dd>cómo la vendí</dd></div>
+      </dl>
     </div>
-    <figure class="sf-shot">
-      <img src="assets/img/smart-finance.webp" alt="La plantilla Smart Finance abierta en Notion en un iPad: cuentas, metas e ingresos del mes" width="1367" height="943" loading="lazy">
-    </figure>
+
+    <div class="np" aria-label="Recreación del panel de la plantilla con datos de ejemplo">
+      <div class="np-bar"><span></span><span></span><span></span><p>Smart Finance / Panel del mes</p></div>
+      <div class="np-cover"></div>
+      <div class="np-body">
+        <div class="np-icon"><img src="assets/img/sf-icon.png" alt="" width="64" height="64"></div>
+        <h3 class="np-title">Smart Finance</h3>
+        <div class="np-kpis">
+          <div class="kpi"><p>Ingresos</p><b data-to="4850">S/ 4,850</b><small class="up">+8% vs octubre</small></div>
+          <div class="kpi"><p>Gastos</p><b data-to="3120">S/ 3,120</b><small class="down">−4% vs octubre</small></div>
+          <div class="kpi"><p>Ahorro</p><b data-to="1730">S/ 1,730</b><small>36% de lo que entró</small></div>
+          <div class="kpi"><p>Meta: viaje</p><b data-to="64" data-suffix="%">64%</b><span class="meter"><i style="--v:.64"></i></span></div>
+        </div>
+        <div class="np-row">
+          <div class="np-block">
+            <p class="np-h">Gastos por mes</p>
+            <div class="bars">
+              <div style="--v:.62"><i></i><span>jun</span></div><div style="--v:.78"><i></i><span>jul</span></div>
+              <div style="--v:.55"><i></i><span>ago</span></div><div style="--v:.70"><i></i><span>sep</span></div>
+              <div style="--v:.84"><i></i><span>oct</span></div><div style="--v:.66" class="now"><i></i><span>nov</span></div>
+            </div>
+          </div>
+          <div class="np-block">
+            <p class="np-h">En qué se fue</p>
+            <ul class="cats">
+              <li><span class="tag t-orange">Comida</span><i style="--v:.38"></i><b>S/ 1,186</b></li>
+              <li><span class="tag t-blue">Transporte</span><i style="--v:.21"></i><b>S/ 655</b></li>
+              <li><span class="tag t-purple">Casa</span><i style="--v:.24"></i><b>S/ 749</b></li>
+              <li><span class="tag t-pink">Salidas</span><i style="--v:.17"></i><b>S/ 530</b></li>
+            </ul>
+          </div>
+        </div>
+        <table class="np-db">
+          <thead><tr><th>Concepto</th><th>Categoría</th><th>Cuenta</th><th>Monto</th></tr></thead>
+          <tbody>
+            <tr><td>Sueldo</td><td><span class="tag t-green">Ingreso</span></td><td>Cuenta sueldo</td><td class="pos">+ S/ 4,850.00</td></tr>
+            <tr><td>Supermercado</td><td><span class="tag t-orange">Comida</span></td><td>Tarjeta</td><td>− S/ 212.40</td></tr>
+            <tr><td>Recarga de pasajes</td><td><span class="tag t-blue">Transporte</span></td><td>Efectivo</td><td>− S/ 50.00</td></tr>
+            <tr><td>Luz y agua</td><td><span class="tag t-purple">Casa</span></td><td>Cuenta sueldo</td><td>− S/ 168.90</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sf-sample">Recreación del panel con datos de ejemplo.</p>
   </div>
 </section>
 
@@ -59,19 +102,29 @@
 <section class="sc gr" id="growth">
   <div class="pin">
     <div class="gr-head">
-      <p class="kicker">Growth, 2026</p>
-      <h2 class="gr-title">Finanzas personales en iPhone y Mac. <em>La hice solo.</em></h2>
+      <h2 class="gr-title"><img class="gr-icon" src="assets/img/growth-icon.png" alt="" width="80" height="80">Growth: finanzas personales en iPhone y Mac. La hice solo.</h2>
+      <p class="gr-facts">604 commits desde julio y 779 tests.</p>
+      <div class="gr-links">
+        <a class="btn lime" href="https://apps.apple.com/app/id6802515483">Ver en el App Store</a>
+        <a class="btn" href="https://growthapp.me">growthapp.me</a>
+      </div>
     </div>
+    <dl class="stack on-dark gr-stack">
+      <div><dt>SwiftUI y SwiftData</dt><dd>la app en iPhone y Mac</dd></div>
+      <div><dt>App Intents</dt><dd>captura desde Apple Pay</dd></div>
+      <div><dt>CloudKit y Supabase</dt><dd>sincronización cifrada</dd></div>
+      <div><dt>MCP y OAuth 2.1</dt><dd>Claude y ChatGPT con permiso</dd></div>
+      <div><dt>RevenueCat</dt><dd>suscripciones</dd></div>
+    </dl>
 
     <div class="gr-stage">
       <div class="phone">
         <img src="assets/img/growth-movements.jpg" alt="Lista de movimientos en Growth" width="786" height="1704">
         <div class="notif" aria-hidden="true">
-          <img src="assets/img/grow.png" alt="" width="40" height="42">
+          <img src="assets/img/growth-icon.png" alt="" width="40" height="40">
           <p><b>Almuerzo</b> US$ 14.50 anotado en Growth</p>
         </div>
       </div>
-
       <div class="chat" aria-hidden="true">
         <p class="q">¿Cuánto me queda hasta cobrar?</p>
         <p class="a"><span class="typed" data-text="Te quedan US$ 1,884.01 hasta el 30. Ya cuenta el alquiler y el streaming."></span></p>
@@ -81,33 +134,25 @@
           <i>Aprobar con Face ID</i>
         </div>
       </div>
-
       <figure class="mac"><img src="assets/img/growth-mac.jpg" alt="Growth en la Mac, vinculada escaneando un código con el iPhone" width="1400" height="604" loading="lazy"></figure>
     </div>
 
     <ol class="gr-beats">
-      <li class="beat b1"><b>Pagas con Apple Pay y el gasto ya está anotado.</b> Un Atajo le pasa el pago a Growth. Sin conectarse al banco.</li>
-      <li class="beat b2"><b>Tu asistente lee solo lo que apruebas.</b> Un servidor MCP con OAuth 2.1 y PKCE para Claude y ChatGPT; lo que escribe lo aplica tu teléfono.</li>
+      <li class="beat b1"><b>Pagas con Apple Pay y el gasto ya está anotado.</b> Un Atajo le pasa el pago a Growth, sin conectarse al banco.</li>
+      <li class="beat b2"><b>Tu asistente lee solo lo que apruebas.</b> Un servidor MCP para Claude y ChatGPT; lo que escribe lo aplica tu teléfono.</li>
       <li class="beat b3"><b>En la Mac entras con un QR.</b> La llave de tus datos viaja cifrada del iPhone a la Mac; el servidor solo ve bytes.</li>
     </ol>
-
-    <div class="gr-foot">
-      <p class="gr-facts">Swift, SwiftData, CloudKit y Supabase. 604 commits desde julio, 779 tests.</p>
-      <div class="gr-links">
-        <a class="btn lime" href="https://apps.apple.com/app/id6802515483">Ver en el App Store</a>
-        <a class="btn" href="https://growthapp.me">growthapp.me</a>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- 3 · RUMBO -->
 <section class="sc ru" id="rumbo">
   <div class="pin">
-    <div class="ru-copy">
-      <p class="kicker">Rumbo, 2026</p>
-      <h2 class="ru-title">Subes el plano de un hospital y sales con rutas.</h2>
-      <p class="ru-line">Proyecto de equipo, cinco personas. Mi parte es el mapper que lee el plano (CubiCasa5k en ONNX más geometría clásica) y las rutas A* entre pisos.</p>
+    <div class="ru-head">
+      <h2 class="ru-title">Rumbo: subes el plano de un hospital y sales con rutas.</h2>
+      <p class="ru-line">Proyecto de equipo, cinco personas. Mi parte es el mapper que lee el plano y las rutas A* entre pisos.</p>
+    </div>
+    <div class="ru-demo">
       <div class="ru-pick" role="group" aria-label="Elige un destino">
         <p>Llévame a</p>
         <button type="button" data-to="lab" aria-pressed="true">Laboratorio</button>
@@ -116,7 +161,6 @@
         <button type="button" data-to="c3" aria-pressed="false">Consultorio 3</button>
       </div>
       <p class="ru-dist"><b data-dist>0</b> m desde la entrada</p>
-      <a class="link" href="https://github.com/arquitecturas-software-emergentes-9061">Repositorios de Rumbo</a>
     </div>
     <div class="ru-plan">
       <svg viewBox="0 0 1000 600" role="img" aria-label="Plano de un hospital: muros reconocidos, ambientes y una ruta desde la entrada">
@@ -127,9 +171,16 @@
         <path class="route" d=""/>
         <circle class="you" r="11"/>
       </svg>
-      <ol class="ru-steps" aria-hidden="true">
-        <li>Plano</li><li>Muros</li><li>Ambientes</li><li>Grafo</li><li>Ruta</li>
-      </ol>
+    </div>
+    <div class="ru-foot">
+      <ol class="ru-steps" aria-hidden="true"><li>Plano</li><li>Muros</li><li>Ambientes</li><li>Grafo</li><li>Ruta</li></ol>
+      <dl class="stack">
+        <div><dt>Python y ONNX</dt><dd>mapper con CubiCasa5k</dd></div>
+        <div><dt>Java y Spring Boot</dt><dd>API, rutas A*</dd></div>
+        <div><dt>Flutter y BLE</dt><dd>app y balizas</dd></div>
+        <div><dt>Unity</dt><dd>prototipo de RA</dd></div>
+      </dl>
+      <a class="link" href="https://github.com/arquitecturas-software-emergentes-9061">Repositorios</a>
     </div>
   </div>
 </section>
@@ -138,10 +189,15 @@
 <section class="sc in" id="inclutalk">
   <div class="pin">
     <div class="in-copy">
-      <p class="kicker">IncluTalk, 2026</p>
-      <h2 class="in-title">Una persona sorda pregunta en una ventanilla, en lengua de señas peruana.</h2>
+      <h2 class="in-title">IncluTalk: una persona sorda pregunta en una ventanilla, en lengua de señas peruana.</h2>
       <p class="in-prize"><em>1.er puesto</em> en Build with Gemma, de GDG Callao.</p>
-      <p class="in-line">Con Gabriela Shapiama y el equipo. Ella entrenó el modelo de señas. Yo hice el flujo para que la comunidad aporte señas nuevas, la integración de Gemma en el producto (caché en Redis, respuesta de respaldo y la confirmación), el frontend y el despliegue.</p>
+      <p class="in-line">Con Gabriela Shapiama y el equipo. Ella entrenó el modelo de señas. Yo hice el flujo para que la comunidad aporte señas nuevas, la integración de Gemma en el producto (caché, respaldo y confirmación), el frontend y el despliegue.</p>
+      <dl class="stack on-dark">
+        <div><dt>MediaPipe y TensorFlow</dt><dd>landmarks y LSTM</dd></div>
+        <div><dt>Gemma 4</dt><dd>arma la frase</dd></div>
+        <div><dt>FastAPI, PostgreSQL y Redis</dt><dd>backend y caché</dd></div>
+        <div><dt>React y Vite</dt><dd>frontend</dd></div>
+      </dl>
       <a class="link" href="https://github.com/inclutalk/inclutalk-platform/tree/develop">Código en GitHub</a>
     </div>
     <div class="in-stage">
@@ -165,9 +221,13 @@
   <div class="pin">
     <canvas class="tw-3d" aria-label="Maqueta 3D de un aula con dos cámaras y personas moviéndose"></canvas>
     <div class="tw-copy">
-      <p class="kicker">En curso</p>
+      <p class="tw-now">En curso</p>
       <h2 class="tw-title">Un aula que se ve entera, aunque cada cámara vea un pedazo.</h2>
-      <p class="tw-line">Mi trabajo de investigación con Antonio Navarro: varias cámaras, YOLO y ByteTrack, y cada persona ubicada en un modelo 3D del aula H107 de la UPC. Si alguien avanza y su punto atraviesa una pared, el dato no sirve. Esto es una maqueta de la idea, no el sistema.</p>
+      <p class="tw-line">Mi trabajo de investigación con Antonio Navarro: varias cámaras, y cada persona ubicada en un modelo 3D del aula H107 de la UPC. Si alguien avanza y su punto atraviesa una pared, el dato no sirve. Esto es una maqueta de la idea, no el sistema.</p>
+      <dl class="stack on-dark">
+        <div><dt>YOLO y ByteTrack</dt><dd>detectar y seguir personas</dd></div>
+        <div><dt>Three.js</dt><dd>el gemelo en la web</dd></div>
+      </dl>
     </div>
     <p class="tw-hint">Arrastra para girar</p>
   </div>
@@ -176,12 +236,19 @@
 <!-- CIERRE -->
 <section class="sc end" id="contacto">
   <div class="pin">
-    <div class="end-more">
-      <h2 class="end-title">También hice</h2>
-      <ul>
-        <li><b>Hand Slider</b><span>Pasas diapositivas moviendo la mano frente a la cámara. OpenCV, MediaPipe y un filtro para no confundir gestos.</span></li>
+    <div class="end-tools">
+      <h2 class="end-title">Con qué trabajo</h2>
+      <dl class="tools">
+        <div><dt>Apple</dt><dd>Swift, SwiftUI, SwiftData, CloudKit, App Intents</dd></div>
+        <div><dt>Web</dt><dd>TypeScript, React, Angular, Vite, GSAP, Three.js</dd></div>
+        <div><dt>Backend y datos</dt><dd>Python, FastAPI, Java, Spring Boot, PostgreSQL, Supabase, Redis</dd></div>
+        <div><dt>IA</dt><dd>MCP, Gemma, MediaPipe, TensorFlow, ONNX, YOLO</dd></div>
+        <div><dt>Móvil</dt><dd>Flutter, Kotlin</dd></div>
+      </dl>
+      <h2 class="end-title second">También hice</h2>
+      <ul class="more">
+        <li><b>Hand Slider</b><span>Pasas diapositivas moviendo la mano frente a la cámara. OpenCV y MediaPipe.</span></li>
         <li><b>Pulso</b><span>Mi sistema para planear, editar y medir videos: agentes, Supabase y Remotion.</span></li>
-        <li><b>BeatNet</b><span>Recomendación musical con grafos, en Flutter y Python.</span></li>
         <li><b>En Interbank</b><span>Analítica y herramientas de IA para la Mesa de Distribución FX.</span></li>
       </ul>
     </div>
