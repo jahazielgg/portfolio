@@ -14,6 +14,7 @@
   const root = document.documentElement;
   let desktopContext;
   let entries;
+  let stopGrowthMotion;
   let modelsRequested = false;
 
   /* ── Reloj de Lima ───────────────────────────────────────── */
@@ -181,8 +182,75 @@
   const typed = $(".typed"), typedText = typed ? typed.dataset.text : "";
   const refreshDesktop = () => ScrollTrigger.refresh();
 
+  function startGrowthMotion() {
+    // Measure the untransformed grid items so animation never changes scroll progress.
+    const effects = [
+      [".phone", ".phone > img", 0, .78, [
+        { transform: "translateY(36px) perspective(760px) rotateY(-23deg) rotateZ(-7deg) scale(.86)" },
+        { transform: "none" },
+      ]],
+      [".phone", ".notif", .34, 1, [
+        { opacity: 0, transform: "translateY(56px) scale(.9)" },
+        { opacity: 1, transform: "none" },
+      ]],
+      ...[".q", ".a", ".perm"].map((selector, i) => [".chat", ".chat " + selector, i * .18, .52 + i * .18, [
+        { opacity: .12, transform: `translate(${i === 0 ? 24 : -18}px, 20px)` },
+        { opacity: 1, transform: "none" },
+      ]]),
+      [".mac", ".mac > img", 0, .85, [
+        { transform: "translateY(34px) perspective(800px) rotateX(24deg) scale(.88)", opacity: .6 },
+        { transform: "none", opacity: 1 },
+      ]],
+    ].map(([anchor, target, from, to, frames]) => {
+      const animation = $(target, $(".gr")).animate(frames, { duration: 1000, easing: "ease-out", fill: "both" });
+      animation.pause();
+      return { anchor: $(anchor, $(".gr")), animation, from, to };
+    });
+    let frameId = 0;
+    const clamp = (value) => Math.max(0, Math.min(1, value));
+    const draw = () => {
+      frameId = 0;
+      const height = innerHeight;
+      const positions = effects.map(({ anchor }) => anchor.getBoundingClientRect());
+      effects.forEach(({ animation, from, to }, i) => {
+        const { top, height: itemHeight } = positions[i];
+        const distance = Math.min(height * .68, itemHeight * .58 + height * .28);
+        const progress = (height * .97 - top) / distance;
+        animation.currentTime = 1000 * clamp((progress - from) / (to - from));
+      });
+    };
+    const schedule = () => {
+      if (!frameId) frameId = requestAnimationFrame(draw);
+    };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    addEventListener("load", schedule);
+    draw();
+    return () => {
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      removeEventListener("load", schedule);
+      cancelAnimationFrame(frameId);
+      effects.forEach(({ animation }) => animation.cancel());
+    };
+  }
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // The compact query can stay true when reduced motion changes on mobile.
+  reducedMotion.addEventListener("change", () => {
+    if (root.classList.contains("rm")) configureGrowthMotion();
+  });
+
+  function configureGrowthMotion() {
+    stopGrowthMotion?.();
+    stopGrowthMotion = null;
+    if (!reducedMotion.matches && Element.prototype.animate) stopGrowthMotion = startGrowthMotion();
+  }
+
   function setSceneMode() {
     entries?.disconnect();
+    stopGrowthMotion?.();
+    stopGrowthMotion = null;
     desktopContext?.revert();
     desktopContext = null;
     root.classList.remove("mx");
@@ -206,6 +274,7 @@
       return;
     }
 
+    configureGrowthMotion();
     if (!("IntersectionObserver" in window)) return;
     entries = new IntersectionObserver((items, observer) => {
       for (const item of items) {
@@ -214,7 +283,7 @@
         observer.unobserve(item.target);
       }
     }, { threshold: .15 });
-    $$(".hero-name, .sf-shot, .gr-head, .mac, .phone, .chat, .ru-plan, .hand, .tw-title, .end-big")
+    $$(".hero-name, .sf-shot, .gr-head, .ru-plan, .hand, .tw-title, .end-big")
       .filter((element) => !element.classList.contains("compact-enter"))
       .forEach((element) => entries.observe(element));
   }
