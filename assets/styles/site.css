@@ -100,8 +100,11 @@ html.mx body{background:#050505}
 .sf-note .stack{grid-template-columns:1fr;gap:8px}
 .sf-note .stack div{display:flex;gap:8px}
 .sf-note .stack dd{color:#7a7266}
-.sf-shot{grid-column:1/-1;align-self:start;justify-self:center;width:min(100%,1120px)}
-.sf-shot img{width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(40,30,15,.28),0 0 0 1px rgba(0,0,0,.12)}
+.sf-shot{position:relative;grid-column:1/-1;align-self:start;justify-self:center;width:min(100%,1120px);aspect-ratio:1.9}
+.sf-3d{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 34px 38px rgba(50,36,16,.32))}
+.sf-shot img{position:absolute;inset:0;margin:auto;max-height:100%;width:auto;max-width:100%}
+.sf-shot.ready img{display:none}
+.sf-shot img{border-radius:12px;box-shadow:0 24px 60px rgba(40,30,15,.28),0 0 0 1px rgba(0,0,0,.12)}
 
 /* ── 2 · GROWTH ────────────────────────────────────── */
 .gr .pin{color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:auto minmax(0,1fr) auto;gap:20px clamp(24px,4vw,72px);padding:var(--top) var(--gut) 28px}
@@ -232,7 +235,7 @@ html.mx body{background:#050505}
   .sf-title{font-size:26px}
   .sf-note>p{font-size:15px}
   .sf-note .stack{display:none}
-  .sf-shot{width:124%;justify-self:start}
+  .sf-shot{width:124%;justify-self:start;aspect-ratio:1.45}
 
   .gr .pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
   .gr-head{grid-template-columns:1fr}.gr-title{font-size:26px}.gr-facts,.gr-stack{display:none}
