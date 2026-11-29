@@ -346,3 +346,12 @@ html.rm .chat .a{min-height:0}
   html.mx .gr-stage .notif img{width:24px;height:24px;flex:none}
   html.mx .gr-stage .notif b{font-size:11px}
 }
+
+/* Táctil: un filtro sobre un canvas WebGL se vuelve a rasterizar en cada fotograma.
+   Se cambia por una sombra estática bajo el dispositivo. */
+@media (pointer:coarse){
+  .sf-3d,.ph-3d,.mac-3d{filter:none}
+  .sf-shot::before,.mac::before{content:"";position:absolute;left:20%;right:20%;bottom:8%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,14,6,.32),transparent);pointer-events:none}
+  html.mx main>section>.pin{will-change:transform}
+}
+@media (max-width:879px){html.mx .sf-shot{aspect-ratio:1.3}}
