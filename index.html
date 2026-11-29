@@ -11,14 +11,10 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ZTNature-Medium.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/styles/site.css">
+<link rel="stylesheet" href="assets/styles/site.css?v=mobile-motion-2">
 <script>
-/* Mantiene el modo de escena durante la visita, incluso al girar el teléfono. */
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 1099px), (max-height: 599px)").matches) {
-    document.documentElement.classList.add("rm");
-  }
-})()
+const compactPortfolio = matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 1099px), (max-height: 599px)");
+document.documentElement.classList.toggle("rm", compactPortfolio.matches);
 </script>
 </head>
 <body>
@@ -246,13 +242,8 @@
 <script src="assets/scripts/vendor/gsap.min.js"></script>
 <script src="assets/scripts/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/scripts/vendor/lenis.min.js"></script>
-<script src="assets/scripts/site.js"></script>
+<script src="assets/scripts/site.js?v=mobile-motion-2"></script>
 <script type="module" src="assets/scripts/twin.js"></script>
-<script type="module">
-  if (!document.documentElement.classList.contains("rm")) {
-    import("./assets/scripts/device.js");
-    import("./assets/scripts/growth3d.js");
-  }
-</script>
+
 </body>
 </html>
