@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 /* Barra superior */
 .top{position:fixed;z-index:40;inset:14px 14px auto;display:flex;justify-content:space-between;pointer-events:none}
 .top a{pointer-events:auto;display:flex;align-items:center;height:42px;padding:0 15px;border-radius:12px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px}
-.top .write{background:var(--paper);color:var(--ink)}
+.top .write{background:var(--accent);color:var(--ink)}
 .top .clock{gap:8px;font-variant-numeric:tabular-nums}
 .top .clock i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2s steps(2,start) infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -63,7 +63,7 @@ html.rm .top .clock i{animation:none}
 .hero-line{font-size:clamp(20px,1.8vw,27px);line-height:1.22;max-width:22em}
 .hero-line em{color:var(--accent)}
 .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;max-width:44em;margin-top:8px}
-.proof dt{font-size:clamp(30px,3.4vw,52px);line-height:1;color:var(--accent)}
+.proof dt{white-space:nowrap;font-size:clamp(24px,2.4vw,38px);line-height:1;color:var(--accent)}
 .proof dd{margin-top:6px;font-size:14px;line-height:1.25;color:var(--on-ink)}
 .index{display:grid;gap:2px}
 .index a{display:grid;gap:2px;padding:9px 0;text-decoration:none}
@@ -206,6 +206,7 @@ html.mx body{background:#050505}
 .more span{color:var(--muted);font-size:15px;max-width:32em}
 .end-talk{display:grid;gap:22px;justify-items:start}
 .end-big{font-size:clamp(56px,7vw,120px);line-height:.9}
+.end-ask{font-size:clamp(20px,1.8vw,27px);line-height:1.2;max-width:20em}
 .end-links{display:flex;gap:22px;font-size:17px}
 .end-links a{text-underline-offset:4px}
 .end-sign{color:var(--muted);font-size:14px}
