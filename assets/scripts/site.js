@@ -285,25 +285,23 @@
     .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
     .to(".mac", { opacity: 1, duration: .4 }, 7.1);
 
-  /* 3 · IN-Market: intención → plan → validación → aprobación → ejecución */
-  const imRows = $$(".im-plan li"), imSteps = $$(".im-steps li");
+  /* 3 · IN-Market: la intención baja por las capas hasta las empresas */
+  const imLayers = $$(".im-layer"), imWires = $$(".im .wire"), imCos = $$(".im-cos li");
   gsap.set(".im-ask", { opacity: 0, y: 24 });
-  gsap.set(imRows, { opacity: 0, y: 20 });
-  gsap.set(".im-card .ck", { opacity: 0, scale: .4, transformOrigin: "50% 50%" });
-  gsap.set(".im-state .st", { opacity: 0 });
-  gsap.set(".im-budget", { opacity: 0 });
-  gsap.set(".im-budget .bar i", { scaleX: 0 });
-  gsap.set(".im-seal", { opacity: 0, y: 12 });
-  const setImStep = (p) => { const k = Math.min(4, Math.floor(p * 5.2)); imSteps.forEach((s, i) => s.classList.toggle("on", i === k)); };
-  scrub(".im", { onUpdate: (s) => setImStep(s.progress) }).to({}, { duration: 10 })
-    .to(".im-ask", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
-    .to(imRows, { opacity: 1, y: 0, duration: .7, stagger: .35, ease: "expo.out" }, 2)
-    .to(".im-budget", { opacity: 1, duration: .5 }, 3.2)
-    .to(".im-budget .bar i", { scaleX: .76, duration: 1.2, ease: "power2.out" }, 3.2)
-    .to(".im-card .ck", { opacity: 1, scale: 1, duration: .5, stagger: .4, ease: "back.out(2)" }, 4.2)
-    .to(".im-seal", { opacity: 1, y: 0, duration: .7, ease: "expo.out" }, 6.2)
-    .to(".im-card .ck", { opacity: 0, duration: .3 }, 7.6)
-    .to(".im-state .st", { opacity: 1, duration: .5, stagger: .3 }, 7.7);
+  gsap.set(imLayers, { opacity: .18 });
+  gsap.set(imWires, { scaleY: 0 });
+  gsap.set(imCos, { opacity: .18 });
+  gsap.set(".im-cos .st", { opacity: 0, y: 6 });
+  const imTl = scrub(".im").to({}, { duration: 10 })
+    .to(".im-ask", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .3);
+  imLayers.forEach((layer, i) => {
+    const at = 1.2 + i * 1.7;
+    imTl.to(imWires[i], { scaleY: 1, duration: .5, ease: "power2.out" }, at)
+      .to(layer, { opacity: 1, duration: .6, ease: "expo.out" }, at + .35);
+  });
+  imTl.to(imWires[4], { scaleY: 1, duration: .5, ease: "power2.out" }, 8)
+    .to(imCos, { opacity: 1, duration: .6, stagger: .12, ease: "expo.out" }, 8.3)
+    .to(".im-cos .st", { opacity: 1, y: 0, duration: .5, stagger: .25, ease: "expo.out" }, 9);
 
   /* 4 · Rumbo: plano → muros → ambientes → grafo → ruta */
   const steps = $$(".ru-steps li");

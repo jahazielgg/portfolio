@@ -121,7 +121,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   <div class="pin">
     <div class="im-copy">
       <h2 class="im-title">IN-Market</h2>
-      <p class="what">Armar un viaje o la compra del mes te hace saltar entre aerolíneas, hoteles, tiendas y farmacias. La idea de negocio: dices lo que necesitas y recibes un solo plan con ofertas de varias empresas, que apruebas de una vez. Cada conversión queda atribuida a quien la originó. El modelo de lenguaje propone; el sistema valida precios, stock y presupuesto, y solo ejecuta lo que aprobaste.</p>
+      <p class="what">Cada vez más compras las harán agentes de IA, y las empresas que no estén preparadas no aparecerán en el plan. IN-Market es la arquitectura para esa nueva era del comercio agéntico: las ofertas y acciones de una empresa se exponen como herramientas MCP con contratos claros, y nada se ejecuta sin un mandato firmado por el cliente. Lo construí de punta a punta como prototipo, con proveedores simulados.</p>
       <dl class="im-nums" aria-label="En números">
         <div><dt>40</dt><dd>decisiones de arquitectura documentadas</dd></div>
         <div><dt>7</dt><dd>contextos de dominio</dd></div>
@@ -133,24 +133,28 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
         <div><dt>Ed25519</dt><dd>mandato firmado</dd></div>
         <div><dt><i class="lg" style="--lg:url(../logos/react.svg)"></i><i class="lg" style="--lg:url(../logos/vite.svg)"></i>React y Vite</dt><dd>conversación y plan</dd></div>
       </dl>
-      <div class="im-brands" aria-label="Proveedores simulados en el sandbox">
-        <img src="assets/brands/benefit.svg" alt="Interbank Benefit" height="26"><img src="assets/brands/interbank.svg" alt="Interbank" height="26"><img src="assets/brands/casa-andina.svg" alt="Casa Andina" height="26"><img src="assets/brands/plaza-vea.svg" alt="plazaVea" height="26"><img src="assets/brands/inkafarma.svg" alt="Inkafarma" height="26"><img src="assets/brands/oechsle.svg" alt="Oechsle" height="26"><img src="assets/brands/promart.svg" alt="Promart" height="26">
-      </div>
       <p class="im-links"><a class="link" href="https://github.com/jahazielgg/in-market">Código en GitHub</a><a class="link" href="https://github.com/jahazielgg/jahazielgg/blob/main/showcases/in-market/README.md">Caso de estudio</a></p>
     </div>
-    <div class="im-stage">
-      <ol class="im-steps" aria-hidden="true"><li>Intención</li><li>Plan</li><li>Validación</li><li>Aprobación</li><li>Ejecución</li></ol>
+    <div class="im-stage" role="img" aria-label="Arquitectura: un agente consulta por MCP, el dominio valida, el cliente firma un mandato y los comandos MCP ejecutan en las empresas">
       <p class="im-ask">Quiero viajar a Cusco con mi pareja. Tenemos S/&nbsp;3.500</p>
-      <div class="im-card">
-        <ul class="im-plan">
-          <li><span><img class="pv keep" src="assets/brands/benefit.svg" alt="Interbank Benefit" width="160" height="54"><small>vuelo Lima – Cusco</small></span><em>S/ 1.180</em><span class="im-state"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><i class="st">Ejecutada</i></span></li>
-          <li><span><img class="pv" src="assets/brands/casa-andina.svg" alt="Casa Andina" width="160" height="54"><small>3 noches</small></span><em>S/ 1.020</em><span class="im-state"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><i class="st">Derivada al proveedor</i></span></li>
-          <li><span><b>Experiencias</b><small>seleccionadas</small></span><em>S/ 460</em><span class="im-state"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><i class="st">Pendiente</i></span></li>
-        </ul>
-        <div class="im-budget"><p><span>Total</span><b>S/ 2.660</b><span>de S/ 3.500</span></p><div class="bar"><i></i></div></div>
-        <p class="im-seal"><b>Aprobado por ti</b> · mandato firmado, versión 3</p>
-      </div>
-      <p class="im-fine">Ejemplo con datos simulados: precios, clientes y proveedores no son reales. Las marcas pertenecen a sus titulares.</p>
+      <i class="wire"></i>
+      <div class="im-layer"><span class="tag">Agente · MCP de consultas</span><p>Busca ofertas y disponibilidad. No puede cambiar nada del proveedor.</p></div>
+      <i class="wire"></i>
+      <div class="im-layer"><span class="tag">Dominio · validación</span><p><b>S/ 2.660</b> de S/ 3.500: vuelo, estadía y experiencias. Oferta vigente, stock y presupuesto comprobados por código, no por el modelo.</p></div>
+      <i class="wire"></i>
+      <div class="im-layer seal"><span class="tag">Cliente · mandato</span><p>Aprobado por ti. Firmado con Ed25519, versión 3.</p></div>
+      <i class="wire"></i>
+      <div class="im-layer"><span class="tag">Agente · MCP de comandos</span><p>Solo lo aprobado, con idempotencia y revalidación antes de ejecutar.</p></div>
+      <i class="wire"></i>
+      <ul class="im-cos">
+          <li><i class="lg" style="--lg:url(../logos/avianca.svg)"></i><b>Avianca</b><small>vuelo</small><em class="st">Ejecutada</em></li>
+          <li><i class="lg" style="--lg:url(../logos/airbnb.svg)"></i><b>Airbnb</b><small>estadía</small><em class="st">Derivada al proveedor</em></li>
+          <li><i class="lg" style="--lg:url(../logos/expedia.svg)"></i><b>Expedia</b><small>experiencias</small><em class="st">Pendiente</em></li>
+          <li><i class="lg" style="--lg:url(../logos/walmart.svg)"></i><b>Walmart</b><small>supermercado</small><em class="st"></em></li>
+          <li><i class="lg" style="--lg:url(../logos/ikea.svg)"></i><b>IKEA</b><small>hogar</small><em class="st"></em></li>
+          <li><i class="lg" style="--lg:url(../logos/nike.svg)"></i><b>Nike</b><small>ropa</small><em class="st"></em></li>
+      </ul>
+      <p class="im-fine">Empresas de ejemplo, con datos simulados: no hay integración real. Las marcas pertenecen a sus titulares.</p>
     </div>
   </div>
 </section>
