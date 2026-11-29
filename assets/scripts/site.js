@@ -299,7 +299,7 @@
     .to(".im-ask", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
     .to(imRows, { opacity: 1, y: 0, duration: .7, stagger: .35, ease: "expo.out" }, 2)
     .to(".im-budget", { opacity: 1, duration: .5 }, 3.2)
-    .to(".im-budget .bar i", { scaleX: .742, duration: 1.2, ease: "power2.out" }, 3.2)
+    .to(".im-budget .bar i", { scaleX: .76, duration: 1.2, ease: "power2.out" }, 3.2)
     .to(".im-card .ck", { opacity: 1, scale: 1, duration: .5, stagger: .4, ease: "back.out(2)" }, 4.2)
     .to(".im-seal", { opacity: 1, y: 0, duration: .7, ease: "expo.out" }, 6.2)
     .to(".im-card .ck", { opacity: 0, duration: .3 }, 7.6)
