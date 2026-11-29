@@ -244,11 +244,11 @@
   const dim = small ? 0 : .28;
   gsap.set([".notif", ".flow", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
   gsap.set(".notif", { y: -40 });
-  gsap.set(".mac", { opacity: 0 });
+  if (small) gsap.set(".mac", { opacity: 0 });
   gsap.set([".b2", ".b3"], { opacity: dim });
   if (small) gsap.set(".b1", { opacity: 1 });
   const typing = { n: 0 };
-  scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
+  const growth = scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
     .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
     .to(".b1", { opacity: dim, duration: .4 }, 2.8)
     .to(".b2", { opacity: 1, duration: .4 }, 2.9)
@@ -258,11 +258,10 @@
     .to(typing, { n: typedText.length, duration: 1.6, onUpdate: () => typed.textContent = typedText.slice(0, Math.round(typing.n)) }, 3.9)
     .to(".perm", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, 5.4)
     .to(".b2", { opacity: dim, duration: .4 }, 6.6)
-    .to(".b3", { opacity: 1, duration: .4 }, 6.7)
-    .to([".chat", ".notif"], { opacity: 0, y: 20, duration: .4, ease: "power2.in" }, 6.7)
-    .to(".phone", small
-      ? { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }
-      : { x: () => { const st = $(".gr-stage").getBoundingClientRect(), ph = $(".phone"); return st.right - ph.getBoundingClientRect().right; }, duration: 1.1, ease: "expo.inOut" }, 6.8)
+    .to(".b3", { opacity: 1, duration: .4 }, 6.7);
+  // Escritorio: iPhone y Mac se quedan juntos en pantalla. En el móvil no cabe: el teléfono cede el sitio a la Mac.
+  if (small) growth.to([".chat", ".notif"], { opacity: 0, y: 20, duration: .4, ease: "power2.in" }, 6.7)
+    .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
     .to(".mac", { opacity: 1, duration: .4 }, 7.1);
 
   /* 3 · Rumbo: plano → muros → ambientes → grafo → ruta */
