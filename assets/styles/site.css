@@ -62,8 +62,8 @@ html.rm .top .clock i{animation:none}
 .hero-name{font-size:clamp(76px,13vw,220px);line-height:.86}
 .hero-line{font-size:clamp(20px,1.8vw,27px);line-height:1.22;max-width:22em}
 .hero-line em{color:var(--accent)}
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;max-width:44em;margin-top:8px}
-.proof dt{font-size:clamp(30px,3.4vw,52px);line-height:1;color:var(--accent)}
+.proof{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:18px clamp(20px,2.6vw,44px);margin-top:12px}
+.proof dt{font-size:clamp(40px,4.6vw,78px);line-height:.95;color:var(--paper)}
 .proof dd{margin-top:6px;font-size:14px;line-height:1.25;color:var(--on-ink)}
 .index{display:grid;gap:2px}
 .index a{display:grid;gap:2px;padding:9px 0;text-decoration:none}
@@ -89,8 +89,8 @@ html.mx body{background:#050505}
 
 /* ── 1 · SMART FINANCE: una página de Notion ───────── */
 .sf .pin{color:var(--ink);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);grid-template-rows:auto 1fr;gap:28px clamp(28px,4vw,72px);padding:var(--top) var(--gut) 0}
-.sf-title{font-size:clamp(30px,3.3vw,54px);line-height:1.04;max-width:17em}
-.sf-title em{color:var(--accent)}
+.sf-title{font-size:clamp(22px,2.2vw,34px);line-height:1.1}
+.sf-title em{display:block;color:var(--ink);font-size:clamp(88px,14vw,230px);line-height:.88;margin-bottom:.12em}
 .sf-note{display:grid;gap:18px;align-content:start;padding-top:8px}
 .sf-note>p{color:#5d564b;font-size:16px}
 .sf-note .stack{grid-template-columns:1fr;gap:8px}
@@ -103,7 +103,7 @@ html.mx body{background:#050505}
 .gr .pin{color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:auto minmax(0,1fr) auto;gap:20px clamp(24px,4vw,72px);padding:var(--top) var(--gut) 28px}
 .gr-head{display:grid;grid-template-columns:auto auto;gap:12px 18px;justify-content:start;align-items:center;align-content:start}
 .gr-title{grid-column:1/-1}
-.gr-title{font-size:clamp(28px,2.9vw,48px);line-height:1.04;max-width:20em}
+.gr-title{font-size:clamp(44px,5.4vw,88px);line-height:.95}
 .gr-icon{display:inline-block;width:1.05em;height:1.05em;border-radius:.24em;vertical-align:-.16em;margin-right:.28em}
 .gr-facts{color:var(--g-on);font-size:15px}
 .gr-links{display:flex;flex-wrap:wrap;gap:10px}
@@ -122,8 +122,9 @@ html.mx body{background:#050505}
 .perm{display:grid;gap:4px;padding:16px;border-radius:20px;background:#0b2b1c;color:#fff}
 .perm span{color:var(--g-on);font-size:14px}
 .perm i{font-style:normal;margin-top:8px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--g-lime);color:var(--g-night)}
-.mac{position:absolute;left:50%;top:50%;width:min(900px,92%);translate:-50% -50%;border-radius:16px;overflow:hidden;background:#000}
-.mac img{width:100%;height:auto}
+.mac{position:absolute;left:0;top:50%;height:100%;max-height:min(100%,640px);aspect-ratio:1440/900;max-width:calc(100% - 230px);translate:0 -50%;border-radius:14px;overflow:hidden;background:#050f0a;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.mac img{width:100%;height:100%;object-fit:cover}
+.phone{z-index:2;box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .gr-beats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
 .beat{color:var(--g-on);font-size:15px}
 .beat b{display:block;color:#fff;font-size:clamp(18px,1.4vw,22px);line-height:1.15;margin-bottom:6px}
@@ -131,7 +132,7 @@ html.mx body{background:#050505}
 /* ── 3 · RUMBO ─────────────────────────────────────── */
 .ru .pin{color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;gap:18px clamp(24px,4vw,64px);padding:var(--top) var(--gut) 26px}
 .ru-head{display:grid;gap:10px;align-content:start}
-.ru-title{font-size:clamp(30px,3.2vw,52px);line-height:1.02;max-width:15em}
+.ru-title{font-size:clamp(48px,6.4vw,104px);line-height:.92}
 .ru-line{color:var(--muted);font-size:16px;max-width:36em}
 .ru-demo{display:grid;gap:12px;justify-items:end;align-content:start}
 .ru-pick{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center;max-width:420px}
@@ -159,7 +160,7 @@ html.mx body{background:#050505}
 /* ── 4 · INCLUTALK ─────────────────────────────────── */
 .in .pin{color:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:var(--top) var(--gut) 32px}
 .in-copy{display:grid;gap:18px;justify-items:start}
-.in-title{font-size:clamp(28px,2.9vw,46px);line-height:1.04}
+.in-title{font-size:clamp(52px,7vw,112px);line-height:.92}
 .in-prize{font-size:clamp(19px,1.5vw,23px)}
 .in-prize em{color:var(--accent)}
 .in-line{color:var(--on-slate);font-size:15px;max-width:34em}
@@ -185,7 +186,7 @@ html.mx body{background:#050505}
 .tw-3d:active{cursor:grabbing}
 .tw-copy{position:absolute;left:var(--gut);bottom:36px;width:min(560px,calc(100% - 2 * var(--gut)));display:grid;gap:14px;pointer-events:none}
 .tw-now{color:var(--accent);font-size:15px}
-.tw-title{font-size:clamp(28px,3.1vw,50px);line-height:1.02}
+.tw-title{font-size:clamp(52px,7vw,112px);line-height:.92}
 .tw-line{color:#9aa6b2;font-size:15px}
 .tw .stack dd{color:#7f8b97}
 .tw-hint{position:absolute;right:var(--gut);bottom:36px;font-size:14px;color:#6f7c88}
@@ -234,7 +235,7 @@ html.mx body{background:#050505}
   .gr-stage{grid-column:1}
   .phone{max-height:none;height:100%;border-radius:30px;padding:5px}.phone>img{border-radius:25px}
   .chat{position:absolute;left:0;right:0;bottom:4%;width:auto}
-  .mac{width:100%}
+  .mac{width:100%;height:auto;max-width:none;max-height:none;left:0;translate:0 -50%}.mac img{height:auto}
   .gr-beats{grid-template-columns:1fr;position:relative;min-height:5.6em}
   .beat{position:absolute;inset:0 0 auto;opacity:0;font-size:14px}.beat b{font-size:17px}
 
@@ -263,7 +264,7 @@ html.rm .pin{position:relative;height:auto;min-height:100svh}
 html.rm .hero{position:relative}
 html.rm .gr-stage{flex-wrap:wrap;min-height:auto}
 html.rm .phone{height:560px}
-html.rm .mac{position:relative;left:auto;top:auto;translate:none}
+html.rm .mac{position:relative;left:auto;top:auto;translate:none;width:min(900px,100%);height:auto;max-width:none}
 html.rm .beat{position:relative;opacity:1}
 html.rm .chat{position:relative;inset:auto}
 html.rm .ru-plan svg{position:relative;height:auto}
