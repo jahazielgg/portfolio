@@ -123,7 +123,7 @@ html.mx body{background:#050505}
 .gr-title{font-size:clamp(44px,5.4vw,88px);line-height:.95}
 .gr-icon{display:inline-block;width:1.05em;height:1.05em;border-radius:.24em;vertical-align:-.16em;margin-right:.28em}
 .gr-facts{color:var(--g-on);font-size:15px}
-.gr-links{display:flex;flex-wrap:wrap;gap:10px}
+.gr-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .gr-links .btn:not(.lime){background:var(--g-deep);color:#fff}
 .gr-stack{align-self:start;padding-top:6px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .gr .stack dd{color:var(--g-on)}
