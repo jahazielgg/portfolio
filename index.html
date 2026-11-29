@@ -39,6 +39,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   <nav class="index" aria-label="Proyectos">
     <a href="#smart-finance"><span>Smart Finance</span><small>Plantilla de Notion</small></a>
     <a href="#growth"><span>Growth</span><small>App para iPhone y Mac</small></a>
+    <a href="#in-market"><span>IN-Market</span><small>Compras con agentes de IA</small></a>
     <a href="#rumbo"><span>Rumbo</span><small>Navegación en interiores</small></a>
     <a href="#inclutalk"><span>IncluTalk</span><small>IA y lengua de señas</small></a>
     <a href="#gemelo"><span>Gemelo digital</span><small>Visión por computadora</small></a>
@@ -75,6 +76,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
             <div class="gr-links">
         <a class="btn lime" href="https://apps.apple.com/app/id6802515483">Ver en el App Store</a>
         <a class="btn" href="https://growthapp.me">growthapp.me</a>
+        <a class="link" href="https://github.com/jahazielgg/jahazielgg/blob/main/showcases/growth/README.md">Caso de estudio</a>
       </div>
     </div>
     <dl class="stack on-dark gr-stack">
@@ -115,7 +117,54 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   </div>
 </section>
 
-<!-- 3 · RUMBO -->
+<!-- 3 · IN-MARKET -->
+<section class="sc im" id="in-market">
+  <div class="pin">
+    <div class="im-copy">
+      <h2 class="im-title">IN-Market</h2>
+      <p class="what">El comercio lo harán cada vez más agentes de IA. IN-Market es la arquitectura para que una empresa esté lista: sus ofertas y acciones se exponen como herramientas MCP, y el cliente aprueba con un mandato firmado antes de que se ejecute algo. Un prototipo de punta a punta, con proveedores simulados.</p>
+      <div class="im-intents">
+        <p>La misma arquitectura, otras intenciones</p>
+        <ul>
+          <li>Un viaje a Cusco con mi pareja</li>
+          <li>La compra del mes para dos, sin carnes rojas</li>
+          <li>Me independizo</li>
+        </ul>
+      </div>
+      <dl class="stack on-dark">
+        <div><dt><i class="lg" style="--lg:url(../logos/python.svg)"></i><i class="lg" style="--lg:url(../logos/fastapi.svg)"></i>Python y FastAPI</dt><dd>monolito modular, DDD</dd></div>
+        <div><dt><i class="lg" style="--lg:url(../logos/modelcontextprotocol.svg)"></i>MCP</dt><dd>herramientas del agente</dd></div>
+        <div><dt>Ed25519</dt><dd>mandato firmado</dd></div>
+        <div><dt><i class="lg" style="--lg:url(../logos/react.svg)"></i><i class="lg" style="--lg:url(../logos/vite.svg)"></i>React y Vite</dt><dd>conversación y plan</dd></div>
+      </dl>
+      <a class="link" href="https://github.com/jahazielgg/jahazielgg/blob/main/showcases/in-market/README.md">Caso de estudio en GitHub</a>
+    </div>
+    <div class="im-stage">
+      <div class="im-chat" role="img" aria-label="Conversación de ejemplo: el cliente pide un viaje, el agente consulta ofertas, arma un plan, el cliente lo ajusta, lo aprueba y cada acción informa su resultado">
+        <div class="im-b"><p class="u">Quiero viajar a Cusco con mi pareja. Tenemos S/&nbsp;3.500</p></div>
+        <div class="im-b"><p class="a">¡Vamos a armarlo! ¿Qué fechas tienen y desde dónde salen?</p></div>
+        <div class="im-b"><p class="u">Del 16 al 19 de octubre, desde Lima</p></div>
+        <div class="im-b"><p class="sys"><span>MCP · consulta de ofertas</span>Buscando vuelos, estadías y experiencias en 3 proveedores</p></div>
+        <div class="im-b"><div class="im-plan2">
+          <p class="head"><b>Una escapada para dos</b><span class="sw ver"><span class="old">versión 1</span><span class="new">versión 2</span></span></p>
+          <ul>
+            <li><i class="lg" style="--lg:url(../logos/avianca.svg)"></i><span class="im-what"><b>Avianca</b><small class="sw"><span class="old">vuelo Lima – Cusco</span><span class="new">vuelo Lima – Cusco</span></small></span><em class="sw"><span class="old">S/ 1.180</span><span class="new">S/ 1.180</span></em><i class="st ok">Ejecutada</i></li>
+            <li><i class="lg" style="--lg:url(../logos/airbnb.svg)"></i><span class="im-what"><b>Airbnb</b><small class="sw"><span class="old">Valle Sagrado, 3 noches</span><span class="new">Centro histórico, 3 noches</span></small></span><em class="sw"><span class="old">S/ 880</span><span class="new">S/ 1.150</span></em><i class="st mid">Derivada al proveedor</i></li>
+            <li><i class="lg" style="--lg:url(../logos/expedia.svg)"></i><span class="im-what"><b>Expedia</b><small class="sw"><span class="old">experiencias seleccionadas</span><span class="new">experiencias seleccionadas</span></small></span><em class="sw"><span class="old">S/ 460</span><span class="new">S/ 460</span></em><i class="st wait">Pendiente</i></li>
+          </ul>
+          <p class="total"><span>Total</span><b class="sw"><span class="old">S/ 2.520</span><span class="new">S/ 2.790</span></b><span>de S/ 3.500</span></p>
+          <p class="check"><span>Validación</span>oferta vigente, stock y presupuesto, comprobados por código</p>
+        </div></div>
+        <div class="im-b"><p class="u">Prefiero algo cerca del centro</p></div>
+        <div class="im-b"><div class="im-ok"><button type="button" tabindex="-1">Aprobar plan</button><p class="sys seal"><span>Mandato firmado</span>Ed25519, versión 2. Solo cubre lo que aprobaste</p></div></div>
+        <div class="im-b"><p class="sys"><span>MCP · ejecución</span>Cada acción informa su resultado: nada se da por pagado si el proveedor no lo confirmó</p></div>
+      </div>
+      <p class="im-fine">Ejemplo con datos simulados: precios, clientes y proveedores no son reales. Las marcas pertenecen a sus titulares.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · RUMBO -->
 <section class="sc ru" id="rumbo">
   <div class="pin">
     <div class="ru-head">
@@ -155,7 +204,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   </div>
 </section>
 
-<!-- 4 · INCLUTALK -->
+<!-- 5 · INCLUTALK -->
 <section class="sc in" id="inclutalk">
   <div class="pin">
     <div class="in-copy">
@@ -186,7 +235,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   </div>
 </section>
 
-<!-- 5 · GEMELO DIGITAL -->
+<!-- 6 · GEMELO DIGITAL -->
 <section class="sc tw" id="gemelo">
   <div class="pin">
     <canvas class="tw-3d" aria-label="Maqueta 3D de un aula con dos cámaras y personas moviéndose"></canvas>
