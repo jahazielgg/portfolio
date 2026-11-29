@@ -1,9 +1,10 @@
 /* Growth: un iPhone y una Mac en 3D con las capturas reales de la app.
    Modelos procedurales (sin archivos 3D). GSAP/ScrollTrigger mueve el progreso de la escena
    (los mismos 10 pasos de la línea de tiempo de site.js) y aquí solo se lee ese progreso. */
-import { THREE, roundedRect, flatShape, makeEnv, makeRenderer, screenTexture } from "./lib3d.js";
+import { THREE, roundedRect, flatShape, makeEnv, makeRenderer, screenTexture } from "./lib3d.js?v=pinned-mobile";
 
 const reduce = document.documentElement.classList.contains("rm");
+const touch = matchMedia("(pointer: coarse)").matches;
 const small = matchMedia("(max-width: 879px)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
@@ -133,7 +134,11 @@ try {
       macCv.style.opacity = small ? clamp((t - 6.9) / .35) : clamp(t / .3);
       ph.set(phone); mc.set(mac);
     };
-    const draw = () => { pose(); ph.draw(); mc.draw(); };
+    const draw = () => {
+      pose();
+      if (!small || cur.t < 7.4 || reduce) ph.draw();
+      if (!small || cur.t >= 6.9 || reduce) mc.draw();
+    };
 
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       cur.t = 10; draw();
@@ -141,15 +146,19 @@ try {
     } else {
       let live = false;
       ScrollTrigger.create({
-        trigger: section, start: "top top", end: "bottom 200%",
+        trigger: section, start: "top top", end: () => "+=" + (section.offsetHeight - 2 * section.querySelector(".pin").clientHeight),
         onUpdate: (self) => { goal.t = self.progress * 10; },
       });
       // también dibuja un poco antes de entrar, para que no aparezca de golpe
       ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: (self) => { live = self.isActive; } });
-      addEventListener("pointermove", (e) => { goal.px = e.clientX / innerWidth - .5; goal.py = e.clientY / innerHeight - .5; }, { passive: true });
+      if (!touch) addEventListener("pointermove", (e) => { goal.px = e.clientX / innerWidth - .5; goal.py = e.clientY / innerHeight - .5; }, { passive: true });
+      let lastTime = -1;
+      addEventListener("tex3d", () => { lastTime = -1; });
       gsap.ticker.add(() => {
         if (!live) return;
-        cur.t = lerp(cur.t, goal.t, .14); cur.px = lerp(cur.px, goal.px, .06); cur.py = lerp(cur.py, goal.py, .06);
+        cur.t = touch ? goal.t : lerp(cur.t, goal.t, .14); cur.px = lerp(cur.px, goal.px, .06); cur.py = lerp(cur.py, goal.py, .06);
+        if (touch && lastTime === cur.t) return;
+        lastTime = cur.t;
         draw();
       });
       draw();

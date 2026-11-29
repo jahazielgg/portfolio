@@ -6,7 +6,7 @@ const canvas = document.querySelector(".tw-3d");
 if (canvas) {
   const reduce = document.documentElement.classList.contains("rm");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer: coarse)").matches ? 1.25 : 2));
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#0c1117");
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
