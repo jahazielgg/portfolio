@@ -137,6 +137,7 @@ try {
 
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       cur.t = 10; draw();
+      addEventListener("tex3d", draw);
     } else {
       let live = false;
       ScrollTrigger.create({

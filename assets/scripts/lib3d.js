@@ -44,6 +44,7 @@ export function screenTexture(renderer, url, sw, sh, offsetX = 0, onLoad) {
     if (ia > sa) { tx.repeat.set(sa / ia, 1); tx.offset.set(offsetX, 0); }
     else { tx.repeat.set(1, ia / sa); tx.offset.set(0, 1 - ia / sa); }
     onLoad && onLoad(tx);
+    dispatchEvent(new Event("tex3d")); // para los modos estáticos: vuelve a dibujar cuando llega la imagen
   });
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
