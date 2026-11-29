@@ -101,7 +101,7 @@ html.mx body{background:#050505}
 .sf-note .stack div{display:flex;gap:8px}
 .sf-note .stack dd{color:#7a7266}
 .sf-shot{grid-column:1/-1;align-self:start;justify-self:center;width:min(100%,1120px)}
-.sf-shot img{width:100%;height:auto}
+.sf-shot img{width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(40,30,15,.28),0 0 0 1px rgba(0,0,0,.12)}
 
 /* ── 2 · GROWTH ────────────────────────────────────── */
 .gr .pin{color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-rows:auto minmax(0,1fr) auto;gap:20px clamp(24px,4vw,72px);padding:var(--top) var(--gut) 28px}
