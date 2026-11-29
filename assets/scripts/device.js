@@ -64,13 +64,16 @@ if (canvas) try {
 
   if (reduce || !window.gsap) {
     Object.assign(state, rest); draw();
+    addEventListener("tex3d", () => draw());
   } else {
     gsap.registerPlugin(ScrollTrigger);
     gsap.to(state, { ...rest, ease: "none", scrollTrigger: { trigger: ".sf", start: "top 85%", end: "top 5%", scrub: .8 } });
     addEventListener("pointermove", (e) => {
       gsap.to(state, { px: e.clientX / innerWidth - .5, py: e.clientY / innerHeight - .5, duration: 1.2, ease: "power3.out" });
     }, { passive: true });
-    gsap.ticker.add(() => draw(performance.now()));
+    let visible = false; // no dibujar si el iPad no está en pantalla
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(wrap);
+    gsap.ticker.add(() => { if (visible) draw(performance.now()); });
   }
 } catch (err) {
   console.warn("iPad 3D no disponible, se queda la captura plana", err);

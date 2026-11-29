@@ -12,7 +12,13 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ZTNature-Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/styles/site.css">
-<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+<script>
+/* Modo "rm": sin escenas fijas ni scroll animado. Se usa con movimiento reducido y en pantallas chicas o bajas,
+   donde las escenas pegadas tiemblan y no caben. */
+(function(){var q=matchMedia("(prefers-reduced-motion: reduce), (max-width: 1099px), (max-height: 599px)");
+if(q.matches)document.documentElement.classList.add("rm");
+if(q.addEventListener)q.addEventListener("change",function(){location.reload()})})()
+</script>
 </head>
 <body>
 
