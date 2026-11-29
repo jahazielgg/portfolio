@@ -11,10 +11,10 @@
     if (parent) parent.appendChild(n);
     return n;
   };
-  const root = document.documentElement;
-  let desktopContext;
-  let entries;
-  let modelsRequested = false;
+  const reduce = document.documentElement.classList.contains("rm");
+  const motion = !reduce && window.gsap && window.ScrollTrigger;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const small = matchMedia("(max-width: 879px)").matches;
 
   /* ── Reloj de Lima ───────────────────────────────────────── */
   const clock = $("[data-clock]");
@@ -110,7 +110,7 @@
     $$(".rooms g").forEach((g) => g.querySelector("rect").style.fill = g.dataset.room === ru.to ? "#ffd9cc" : "");
     const meters = Math.round(r.length * M_PER_UNIT);
     const end = route.getPointAtLength(len);
-    if (animate && desktopContext) {
+    if (animate && motion) {
       gsap.fromTo(route, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.1, ease: "expo.out", overwrite: true });
       gsap.to(ru, { meters, duration: .9, ease: "expo.out", overwrite: true, onUpdate: () => distEl.textContent = Math.round(ru.meters) });
       const st = { t: 0 };
@@ -178,171 +178,151 @@
       l.setAttribute("x1", p[m][0]); l.setAttribute("y1", p[m][1]); l.setAttribute("x2", p[n][0]); l.setAttribute("y2", p[n][1]);
     });
   }
+  paintHand(motion ? 0 : POSES.length - 1);
+
+  /* ── Texto que se escribe (chat de Growth) ─────────────────── */
   const typed = $(".typed"), typedText = typed ? typed.dataset.text : "";
-  const refreshDesktop = () => ScrollTrigger.refresh();
+  if (typed) typed.textContent = motion ? "" : typedText;
 
-  function setSceneMode() {
-    entries?.disconnect();
-    desktopContext?.revert();
-    desktopContext = null;
-    root.classList.remove("mx");
-    const desktop = !compactPortfolio.matches && window.gsap && window.ScrollTrigger && window.Lenis;
-    root.classList.toggle("rm", !desktop);
-    ru.drawn = 1;
-    paintRoute(false);
-    paintHand(desktop ? 0 : POSES.length - 1);
-    if (typed) typed.textContent = desktop ? "" : typedText;
+  if (!motion) return;
 
-    if (desktop) {
-      desktopContext = gsap.context(startDesktop);
-      if (!modelsRequested) {
-        modelsRequested = true;
-        import("./device.js");
-        import("./growth3d.js");
-      }
-      requestAnimationFrame(() => {
-        if (desktopContext) refreshDesktop();
-      });
-      return;
-    }
-
-    if (!("IntersectionObserver" in window)) return;
-    entries = new IntersectionObserver((items, observer) => {
-      for (const item of items) {
-        if (!item.isIntersecting) continue;
-        item.target.classList.add("compact-enter");
-        observer.unobserve(item.target);
-      }
-    }, { threshold: .15 });
-    $$(".hero-name, .sf-shot, .gr-head, .mac, .phone, .chat, .ru-plan, .hand, .tw-title, .end-big")
-      .filter((element) => !element.classList.contains("compact-enter"))
-      .forEach((element) => entries.observe(element));
-  }
-
-  function startDesktop() {
-    /* ── MOTOR ─────────────────────────────────────────────────── */
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.1 });
+  /* ── MOTOR ─────────────────────────────────────────────────── */
+  gsap.registerPlugin(ScrollTrigger);
+  const sceneHeight = () => $(".sf .pin").clientHeight;
+  const lenis = !touch && window.Lenis ? new Lenis({ lerp: 0.1 }) : null;
+  if (lenis) {
     lenis.on("scroll", ScrollTrigger.update);
-    const tickScroll = (t) => lenis.raf(t * 1000);
-    gsap.ticker.add(tickScroll);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    const desktopLinks = new AbortController();
-    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-      const target = $(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      // El mazo superpone secciones: se baja hasta donde la escena ya cubrió la pantalla
-      const y = target.id === "inicio" ? 0 : target.offsetTop + innerHeight * .02;
-      lenis.scrollTo(y, { duration: 1.4 });
-    }, { signal: desktopLinks.signal }));
-
-    const scrub = (trigger, extra = {}) => gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger, start: "top top", end: "bottom 200%", scrub: 0.6, ...extra },
-    });
-
-    /* Hero: el nombre entra por líneas; al irse, capas a distinta velocidad */
-    gsap.from(".hero-name .ln>span", { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: .1, delay: .1 });
-    gsap.from([".hero-where", ".hero-line", ".hero-day"], { y: 16, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .08, delay: .35 });
-    gsap.from(".index a", { y: 18, opacity: 0, duration: 1, ease: "expo.out", stagger: .06, delay: .5 });
-    gsap.timeline({ scrollTrigger: { trigger: "main", start: "top bottom", end: "top top", scrub: true } })
-      .to(".hero-in", { yPercent: -8, ease: "none" }, 0)
-      .to(".index", { yPercent: -16, ease: "none" }, 0);
-
-    /* El mazo: cada escena entra como una carta y la anterior se queda detrás */
-    document.documentElement.classList.add("mx");
-    const sections = $$("main > section");
-    sections.forEach((sec, i) => {
-      const pin = sec.querySelector(".pin");
-      const prev = i === 0 ? $(".hero") : sections[i - 1].querySelector(".pin");
-      const range = { trigger: sec, start: "top bottom", end: "top top", invalidateOnRefresh: true };
-      gsap.fromTo(pin, { y: () => -innerHeight }, { y: 0, ease: "none", scrollTrigger: { ...range, scrub: true } });
-      gsap.timeline({ scrollTrigger: { ...range, scrub: 0.8 } })
-        .fromTo(pin, { clipPath: "inset(100% 2.5% 0% 2.5% round 40px 40px 0px 0px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", ease: "power1.out", duration: 1 }, 0)
-        .fromTo(prev, { scale: 1, borderRadius: 0 },
-          { scale: .93, borderRadius: 32, ease: "power1.in", duration: 1, immediateRender: false }, 0);
-    });
-
-    /* 1 · Smart Finance: la página sube y el panel se arma con el scroll */
-    const sfCount = $("[data-count]"), sfState = { n: 0 };
-    const fmt = (n) => n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : String(n);
-    const paintCount = () => sfCount.textContent = fmt(Math.round(sfState.n));
-    paintCount();
-    gsap.timeline({ scrollTrigger: { trigger: ".sf", start: "top 60%", end: "top top", scrub: .6 } })
-      .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0);
-    scrub(".sf").to({}, { duration: 10 })
-      .fromTo(".sf-shot", { y: () => innerHeight * .25, scale: .94 }, { y: 0, scale: 1, duration: 4, ease: "power2.out" }, 0)
-      .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.2)
-      .to(".sf-shot", { y: () => -$(".sf-shot").offsetTop + innerHeight * .1, scale: 1.06, duration: 3.4, ease: "power1.inOut" }, 6.2);
-
-    /* 2 · Growth: captura → asistente → Mac */
-    const dim = .28;
-    gsap.set([".notif", ".flow", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
-    gsap.set(".notif", { y: -40 });
-    gsap.set([".b2", ".b3"], { opacity: dim });
-    const typing = { n: 0 };
-    scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
-      .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
-      .to(".b1", { opacity: dim, duration: .4 }, 2.8)
-      .to(".b2", { opacity: 1, duration: .4 }, 2.9)
-      .to(".flow", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 2.6)
-      .to(".chat .q", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3)
-      .to(".chat .a", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3.6)
-      .to(typing, { n: typedText.length, duration: 1.6, onUpdate: () => typed.textContent = typedText.slice(0, Math.round(typing.n)) }, 3.9)
-      .to(".perm", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, 5.4)
-      .to(".b2", { opacity: dim, duration: .4 }, 6.6)
-      .to(".b3", { opacity: 1, duration: .4 }, 6.7);
-    /* 3 · Rumbo: plano → muros → ambientes → grafo → ruta */
-    const steps = $$(".ru-steps li");
-    const wallEls = $$(".walls path"), roomEls = $$(".rooms g"), graphEls = $$(".graph > *");
-    gsap.set(wallEls, { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set(roomEls, { opacity: 0 });
-    gsap.set(graphEls, { opacity: 0 });
-    gsap.set([you, ".ru-pick", ".ru-dist"], { opacity: 0 });
-    ru.drawn = 0; paintRoute(false);
-    const setStep = (p) => { const k = Math.min(4, Math.floor(p * 5.2)); steps.forEach((s, i) => s.classList.toggle("on", i <= k)); };
-    scrub(".ru", { onUpdate: (s) => setStep(s.progress) }).to({}, { duration: 10 })
-      .to(wallEls, { strokeDashoffset: 0, duration: 2, stagger: .12, ease: "power2.out" }, .6)
-      .to(".raw", { opacity: .35, duration: 1.5 }, 1.2)
-      .to(roomEls, { opacity: 1, duration: .8, stagger: .12, ease: "expo.out" }, 3.4)
-      .to(graphEls, { opacity: 1, duration: .6, stagger: .02, ease: "expo.out" }, 5.2)
-      .to(ru, { drawn: 1, duration: 1.6, ease: "power2.out", onUpdate: () => {
-        const len = route.getTotalLength(); route.style.strokeDashoffset = len * (1 - ru.drawn);
-        const p = route.getPointAtLength(len * ru.drawn); you.setAttribute("cx", p.x); you.setAttribute("cy", p.y);
-        distEl.textContent = Math.round(ru.meters * ru.drawn);
-      } }, 7)
-      .to(you, { opacity: 1, duration: .3 }, 7)
-      .to([".ru-pick", ".ru-dist"], { opacity: 1, duration: .6, ease: "expo.out" }, 7.6);
-
-    /* 4 · IncluTalk: la mano hace las señas, aparecen las palabras y la frase */
-    const handState = { t: 0 };
-    const wordEls = $$(".words li");
-    gsap.set(wordEls, { opacity: 0, y: 10 });
-    wordEls.forEach((w) => w.querySelector("i").style.setProperty("--f", 0));
-    gsap.set(".said", { opacity: 0, y: 40 });
-    gsap.set(".said-ask", { opacity: 0 });
-    const tl = scrub(".in").to({}, { duration: 10 })
-      .to(handState, { t: POSES.length - 1, duration: 6.4, onUpdate: () => paintHand(handState.t) }, .4);
-    wordEls.forEach((w, i) => {
-      const at = 1.6 + i * 1.5;
-      tl.to(w, { opacity: 1, y: 0, duration: .5, ease: "expo.out" }, at)
-        .fromTo(w.querySelector("i"), { "--f": 0 }, { "--f": 1, duration: .8, ease: "power2.out" }, at);
-    });
-    tl.to(".said", { opacity: 1, y: 0, duration: .9, ease: "expo.out" }, 7.6)
-      .to(".said-ask", { opacity: 1, duration: .5 }, 8.6);
-
-    return () => {
-      desktopLinks.abort();
-      gsap.ticker.remove(tickScroll);
-      lenis.destroy();
-    };
   }
+  if (touch) {
+    // Safari resizes its visual viewport as the address bar moves. The cards use
+    // svh, so refresh only when their actual layout size changes.
+    ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: "visibilitychange,DOMContentLoaded,load" });
+    const pin = $(".sf .pin");
+    let width = pin.clientWidth, height = pin.clientHeight;
+    new ResizeObserver(() => {
+      if (width === pin.clientWidth && height === pin.clientHeight) return;
+      width = pin.clientWidth; height = pin.clientHeight;
+      ScrollTrigger.refresh();
+    }).observe(pin);
+  }
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    const target = $(a.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    // El mazo superpone secciones: se baja hasta donde la escena ya cubrió la pantalla
+    const y = target.id === "inicio" ? 0 : target.offsetTop + sceneHeight() * .02;
+    if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  }));
 
-  setSceneMode();
-  compactPortfolio.addEventListener("change", setSceneMode);
-  addEventListener("load", () => {
-    if (desktopContext) refreshDesktop();
+  const scrub = (trigger, extra = {}) => gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger, start: "top top", end: () => "+=" + (document.querySelector(trigger).offsetHeight - 2 * sceneHeight()), scrub: touch ? true : 0.6, ...extra },
   });
+
+  /* Hero: el nombre entra por líneas; al irse, capas a distinta velocidad */
+  gsap.from(".hero-name .ln>span", { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: .1, delay: .1 });
+  gsap.from([".hero-where", ".hero-line", ".hero-day"], { y: 16, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .08, delay: .35 });
+  gsap.from(".index a", { y: 18, opacity: 0, duration: 1, ease: "expo.out", stagger: .06, delay: .5 });
+  gsap.timeline({ scrollTrigger: { trigger: "main", start: "top bottom", end: "top top", scrub: true } })
+    .to(".hero-in", { yPercent: -8, ease: "none" }, 0)
+    .to(".index", { yPercent: -16, ease: "none" }, 0);
+
+  /* El mazo: cada escena entra como una carta y la anterior se queda detrás */
+  document.documentElement.classList.add("mx");
+  const sections = $$("main > section");
+  sections.forEach((sec, i) => {
+    const pin = sec.querySelector(".pin");
+    const prev = i === 0 ? $(".hero") : sections[i - 1].querySelector(".pin");
+    const range = { trigger: sec, start: "top bottom", end: "top top", invalidateOnRefresh: true };
+    const transition = gsap.timeline({ scrollTrigger: { ...range, scrub: touch ? true : 0.8 } });
+    if (!touch) gsap.fromTo(pin, { y: () => -innerHeight }, { y: 0, ease: "none", scrollTrigger: { ...range, scrub: true } });
+    transition
+      .fromTo(pin, { clipPath: "inset(100% 2.5% 0% 2.5% round 40px 40px 0px 0px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", ease: "power1.out", duration: 1 }, 0)
+      .fromTo(prev, { scale: 1, borderRadius: 0 },
+        { scale: .93, borderRadius: 32, ease: "power1.in", duration: 1, immediateRender: false }, 0);
+  });
+
+  /* 1 · Smart Finance: la página sube y el panel se arma con el scroll */
+  const sfCount = $("[data-count]"), sfState = { n: 0 };
+  const fmt = (n) => n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, "0")}` : String(n);
+  const paintCount = () => sfCount.textContent = fmt(Math.round(sfState.n));
+  paintCount();
+  gsap.timeline({ scrollTrigger: { trigger: ".sf", start: "top 60%", end: "top top", scrub: .6 } })
+    .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0);
+  scrub(".sf").to({}, { duration: 10 })
+    .fromTo(".sf-shot", { y: () => sceneHeight() * .25, scale: .94 }, { y: 0, scale: 1, duration: 4, ease: "power2.out" }, 0)
+    .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.2)
+    .to(".sf-shot", { y: () => -$(".sf-shot").offsetTop + sceneHeight() * .1, scale: 1.06, duration: 3.4, ease: "power1.inOut" }, 6.2);
+
+  /* 2 · Growth: captura → asistente → Mac */
+  const dim = small ? 0 : .28;
+  gsap.set([".notif", ".flow", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
+  gsap.set(".notif", { y: -40 });
+  if (small) gsap.set(".mac", { opacity: 0 });
+  gsap.set([".b2", ".b3"], { opacity: dim });
+  if (small) gsap.set(".b1", { opacity: 1 });
+  const typing = { n: 0 };
+  const growth = scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
+    .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
+    .to(".b1", { opacity: dim, duration: .4 }, 2.8)
+    .to(".b2", { opacity: 1, duration: .4 }, 2.9)
+    .to(".flow", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 2.6)
+    .to(".chat .q", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3)
+    .to(".chat .a", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3.6)
+    .to(typing, { n: typedText.length, duration: 1.6, onUpdate: () => typed.textContent = typedText.slice(0, Math.round(typing.n)) }, 3.9)
+    .to(".perm", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, 5.4)
+    .to(".b2", { opacity: dim, duration: .4 }, 6.6)
+    .to(".b3", { opacity: 1, duration: .4 }, 6.7);
+  // Escritorio: iPhone y Mac se quedan juntos en pantalla. En el móvil no cabe: el teléfono cede el sitio a la Mac.
+  if (small) growth
+    .to(".notif", { opacity: 0, duration: .25 }, 2.55)
+    .to(".phone", { opacity: .16, duration: .5 }, 2.6)
+    .to([".chat", ".notif"], { opacity: 0, y: 20, duration: .4, ease: "power2.in" }, 6.7)
+    .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
+    .to(".mac", { opacity: 1, duration: .4 }, 7.1);
+
+  /* 3 · Rumbo: plano → muros → ambientes → grafo → ruta */
+  const steps = $$(".ru-steps li");
+  const wallEls = $$(".walls path"), roomEls = $$(".rooms g"), graphEls = $$(".graph > *");
+  gsap.set(wallEls, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set(roomEls, { opacity: 0 });
+  gsap.set(graphEls, { opacity: 0 });
+  gsap.set([you, ".ru-pick", ".ru-dist"], { opacity: 0 });
+  ru.drawn = 0; paintRoute(false);
+  const setStep = (p) => { const k = Math.min(4, Math.floor(p * 5.2)); steps.forEach((s, i) => s.classList.toggle("on", i <= k)); };
+  scrub(".ru", { onUpdate: (s) => setStep(s.progress) }).to({}, { duration: 10 })
+    .to(wallEls, { strokeDashoffset: 0, duration: 2, stagger: .12, ease: "power2.out" }, .6)
+    .to(".raw", { opacity: .35, duration: 1.5 }, 1.2)
+    .to(roomEls, { opacity: 1, duration: .8, stagger: .12, ease: "expo.out" }, 3.4)
+    .to(graphEls, { opacity: 1, duration: .6, stagger: .02, ease: "expo.out" }, 5.2)
+    .to(ru, { drawn: 1, duration: 1.6, ease: "power2.out", onUpdate: () => {
+      const len = route.getTotalLength(); route.style.strokeDashoffset = len * (1 - ru.drawn);
+      const p = route.getPointAtLength(len * ru.drawn); you.setAttribute("cx", p.x); you.setAttribute("cy", p.y);
+      distEl.textContent = Math.round(ru.meters * ru.drawn);
+    } }, 7)
+    .to(you, { opacity: 1, duration: .3 }, 7)
+    .to([".ru-pick", ".ru-dist"], { opacity: 1, duration: .6, ease: "expo.out" }, 7.6);
+
+  /* 4 · IncluTalk: la mano hace las señas, aparecen las palabras y la frase */
+  const handState = { t: 0 };
+  const wordEls = $$(".words li");
+  gsap.set(wordEls, { opacity: 0, y: 10 });
+  wordEls.forEach((w) => w.querySelector("i").style.setProperty("--f", 0));
+  gsap.set(".said", { opacity: 0, y: 40 });
+  gsap.set(".said-ask", { opacity: 0 });
+  const tl = scrub(".in").to({}, { duration: 10 })
+    .to(handState, { t: POSES.length - 1, duration: 6.4, onUpdate: () => paintHand(handState.t) }, .4);
+  wordEls.forEach((w, i) => {
+    const at = 1.6 + i * 1.5;
+    tl.to(w, { opacity: 1, y: 0, duration: .5, ease: "expo.out" }, at)
+      .fromTo(w.querySelector("i"), { "--f": 0 }, { "--f": 1, duration: .8, ease: "power2.out" }, at);
+  });
+  tl.to(".said", { opacity: 1, y: 0, duration: .9, ease: "expo.out" }, 7.6)
+    .to(".said-ask", { opacity: 1, duration: .5 }, 8.6);
+
+  addEventListener("load", () => ScrollTrigger.refresh());
 })();

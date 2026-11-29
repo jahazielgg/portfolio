@@ -1,7 +1,7 @@
 /* Smart Finance: un iPad en 3D con la plantilla real en la pantalla.
    El modelo es procedural (no hay archivo 3D): cuerpo extruido, bisel, cámara frontal.
    GSAP lo gira con el scroll; el puntero lo inclina un poco. */
-import { THREE, roundedRect, flatShape, makeEnv, makeRenderer, screenTexture } from "./lib3d.js";
+import { THREE, roundedRect, flatShape, makeEnv, makeRenderer, screenTexture } from "./lib3d.js?v=pinned-mobile";
 
 const wrap = document.querySelector(".sf-shot");
 const canvas = wrap && wrap.querySelector(".sf-3d");
@@ -68,7 +68,7 @@ if (canvas) try {
   } else {
     gsap.registerPlugin(ScrollTrigger);
     gsap.to(state, { ...rest, ease: "none", scrollTrigger: { trigger: ".sf", start: "top 85%", end: "top 5%", scrub: .8 } });
-    addEventListener("pointermove", (e) => {
+    if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", (e) => {
       gsap.to(state, { px: e.clientX / innerWidth - .5, py: e.clientY / innerHeight - .5, duration: 1.2, ease: "power3.out" });
     }, { passive: true });
     let visible = false; // no dibujar si el iPad no está en pantalla
