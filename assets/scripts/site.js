@@ -244,11 +244,11 @@
   const dim = small ? 0 : .28;
   gsap.set([".notif", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
   gsap.set(".notif", { y: -40 });
-  gsap.set(".mac", { clipPath: "inset(100% 0% 0% 0% round 18px)" });
+  gsap.set(".mac", { clipPath: "inset(100% 0% 0% 0% round 14px)" });
   gsap.set([".b2", ".b3"], { opacity: dim });
   if (small) gsap.set(".b1", { opacity: 1 });
   const typing = { n: 0 };
-  scrub(".gr").to({}, { duration: 10 })
+  scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
     .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
     .to(".b1", { opacity: dim, duration: .4 }, 2.8)
     .to(".b2", { opacity: 1, duration: .4 }, 2.9)
@@ -259,8 +259,10 @@
     .to(".b2", { opacity: dim, duration: .4 }, 6.6)
     .to(".b3", { opacity: 1, duration: .4 }, 6.7)
     .to([".chat", ".notif"], { opacity: 0, y: 20, duration: .4, ease: "power2.in" }, 6.7)
-    .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
-    .to(".mac", { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.2, ease: "expo.out" }, 7.1);
+    .to(".phone", small
+      ? { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }
+      : { x: () => { const st = $(".gr-stage").getBoundingClientRect(), ph = $(".phone"); return st.right - ph.getBoundingClientRect().right; }, duration: 1.1, ease: "expo.inOut" }, 6.8)
+    .to(".mac", { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.out" }, 7.1);
 
   /* 3 · Rumbo: plano → muros → ambientes → grafo → ruta */
   const steps = $$(".ru-steps li");
