@@ -359,43 +359,58 @@ html.rm .chat .a{min-height:0}
 }
 @media (max-width:879px){html.mx .sf-shot{aspect-ratio:1.3}}
 
-/* ── IN-MARKET: la arquitectura, de la intención a la empresa ── */
-.im .pin{color:#fff;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,72px);padding:var(--top) var(--gut) 28px}
+/* ── IN-MARKET: el recorrido completo, de la intención a la ejecución ── */
+.im .pin{color:#fff;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:var(--top) var(--gut) 28px}
 .im-copy{display:grid;gap:20px;justify-items:start}
 .im-title{font-size:clamp(52px,7vw,112px);line-height:.92}
 .im-copy .what{max-width:33em}
-.im-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(18px,2.4vw,40px);width:100%}
-.im-nums dt{font-size:clamp(40px,4.6vw,76px);line-height:.95}
-.im-nums dd{margin-top:6px;font-size:14px;line-height:1.25;color:var(--on-im)}
+.im-intents{display:grid;gap:8px}
+.im-intents p{font-size:14px;color:var(--on-im)}
+.im-intents li{font-size:clamp(19px,1.7vw,25px);line-height:1.25}
 .im .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
 .im .stack dd{color:var(--on-im)}
-.im-links{display:flex;gap:22px}
-.im-stage{display:grid;justify-items:stretch;align-content:center;max-width:580px;width:100%;justify-self:end}
-.im-ask{justify-self:end;max-width:92%;padding:13px 18px;border-radius:18px 18px 4px 18px;background:var(--g-lime);color:var(--ink);font-size:clamp(18px,1.6vw,22px);line-height:1.2}
-.wire{display:block;width:2px;height:16px;margin:0 0 0 28px;background:#6f7bb8;transform-origin:top}
-.im-layer{display:grid;gap:4px;padding:14px 18px;border-radius:14px;background:#26358a;transition:background .5s var(--ease)}
-.im-layer .tag{font-size:13px;color:var(--on-im)}
-.im-layer p{font-size:15px;line-height:1.3}
-.im-layer b{font-size:19px}
-.im-layer.seal{background:var(--accent);color:var(--ink)}
-.im-layer.seal .tag{color:#4a1a0b}
-.im-cos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 6px;padding:16px 6px 0;border-top:0}
-.im-cos li{display:grid;justify-items:center;gap:3px;text-align:center;min-width:0}
-.im-cos .lg{width:54px;height:30px}
-.im-cos b{font-size:13px}
-.im-cos small{font-size:12px;color:var(--on-im)}
-.im-cos .st{min-height:2.4em;font-size:12px;line-height:1.2;color:var(--g-lime)}
-.im-fine{margin-top:12px;font-size:12px;color:#7480bd}
+.im-stage{display:grid;gap:10px;justify-self:end;width:100%;max-width:600px}
+.im-chat{display:flex;flex-direction:column;justify-content:flex-end;height:min(640px,calc(100svh - var(--top) - 70px));padding:18px 20px;border-radius:22px;background:var(--paper);color:var(--ink);overflow:hidden}
+.im-b{overflow:hidden;flex:none}
+.im-b>*{margin-top:10px}
+.im-b p.u,.im-b p.a{max-width:84%;padding:11px 15px;font-size:16px;line-height:1.28;border-radius:16px}
+.im-b p.u{margin-left:auto;background:var(--g-lime);border-bottom-right-radius:4px}
+.im-b p.a{background:#e3dfd3;border-bottom-left-radius:4px}
+.im-b .sys{display:grid;gap:2px;font-size:14px;line-height:1.3;color:var(--muted)}
+.im-b .sys span{color:var(--accent);font-size:13px}
+.im-plan2{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:#fff}
+.im-plan2 .head{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-size:17px}
+.im-plan2 .head span{font-size:13px;color:var(--muted)}
+.im-plan2 ul{display:grid}
+.im-plan2 li{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,7.2em);gap:12px;align-items:center;padding:9px 0;border-top:1px solid #e7e3d9}
+.im-plan2 li>.lg{width:26px;height:22px}
+.im-what b{display:block;font-size:15px;line-height:1.1}
+.im-what small{font-size:12.5px;color:var(--muted)}
+.im-plan2 em{font-size:16px;font-variant-numeric:tabular-nums}
+.im-plan2 .st{font-size:12.5px;line-height:1.2;text-align:right}
+.st.ok{color:#1f6b45}.st.mid{color:#9a5a00}.st.wait{color:var(--muted)}
+.im-plan2 .total{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0;font-size:13px;color:var(--muted)}
+.im-plan2 .total b{font-size:24px;line-height:1;color:var(--ink)}
+.im-plan2 .check{margin:0;font-size:12.5px;color:var(--muted)}
+.im-plan2 .check span{margin-right:8px;color:#1f6b45}
+.sw{display:inline-grid}
+.sw>*{grid-area:1/1}
+.sw .old{opacity:0}
+.im-ok{display:grid;gap:8px}
+.im-ok button{justify-self:start;height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:15px}
+.im-fine{font-size:12px;color:#7480bd}
+html.rm .im-chat{height:auto;justify-content:flex-start}
 @media(max-width:879px){
-  .im .pin{grid-template-columns:1fr;align-content:center;gap:12px}
-  .im-title{font-size:26px}.im-copy{gap:10px}.im-copy .what{font-size:12.5px;line-height:1.33}
-  .im-nums,.im-copy .stack,.im-links,.im-fine,.im-layer p{display:none}
-  .im-stage{justify-self:stretch}
-  .im-ask{font-size:16px;padding:9px 13px}
-  .wire{height:10px}
-  .im-layer{padding:10px 14px}.im-layer .tag{font-size:14px;color:#fff}
-  .im-layer.seal .tag{color:var(--ink)}
-  .im-cos{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:10px}
-  .im-cos li:nth-child(n+4) small,.im-cos li:nth-child(n+4) .st{display:none}
-  .im-cos small{display:none}.im-cos .st{min-height:0}
+  .im .pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:10px}
+  .im-title{font-size:26px}.im-copy{gap:8px}.im-copy .what{font-size:12.5px;line-height:1.33}
+  .im-intents,.im .stack,.im-copy .link,.im-fine{display:none}
+  .im-stage{justify-self:stretch;align-self:stretch;min-height:0;max-width:none;display:flex;flex-direction:column}
+  .im-chat{flex:1;min-height:0;height:auto;padding:12px 14px;border-radius:18px}
+  .im-b p.u,.im-b p.a{font-size:14px;padding:8px 12px}
+  .im-b .sys{font-size:12.5px}
+  .im-plan2{padding:10px 12px;gap:6px}.im-plan2 li{padding:6px 0;gap:8px;grid-template-columns:auto minmax(0,1fr) auto;}
+  .im-plan2 li .st{grid-column:2/-1;text-align:left;margin-top:-4px}
+  .im-what b{font-size:14px}
+  .im-ok button{height:36px}
 }
+html.rm .im-chat{height:auto}

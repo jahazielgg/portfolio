@@ -285,23 +285,21 @@
     .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
     .to(".mac", { opacity: 1, duration: .4 }, 7.1);
 
-  /* 3 · IN-Market: la intención baja por las capas hasta las empresas */
-  const imLayers = $$(".im-layer"), imWires = $$(".im .wire"), imCos = $$(".im-cos li");
-  gsap.set(".im-ask", { opacity: 0, y: 24 });
-  gsap.set(imLayers, { opacity: .18 });
-  gsap.set(imWires, { scaleY: 0 });
-  gsap.set(imCos, { opacity: .18 });
-  gsap.set(".im-cos .st", { opacity: 0, y: 6 });
-  const imTl = scrub(".im").to({}, { duration: 10 })
-    .to(".im-ask", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .3);
-  imLayers.forEach((layer, i) => {
-    const at = 1.2 + i * 1.7;
-    imTl.to(imWires[i], { scaleY: 1, duration: .5, ease: "power2.out" }, at)
-      .to(layer, { opacity: 1, duration: .6, ease: "expo.out" }, at + .35);
-  });
-  imTl.to(imWires[4], { scaleY: 1, duration: .5, ease: "power2.out" }, 8)
-    .to(imCos, { opacity: 1, duration: .6, stagger: .12, ease: "expo.out" }, 8.3)
-    .to(".im-cos .st", { opacity: 1, y: 0, duration: .5, stagger: .25, ease: "expo.out" }, 9);
+  /* 3 · IN-Market: el recorrido completo como una conversación que avanza con el scroll */
+  const imB = $$(".im-b");
+  gsap.set(imB, { height: 0, opacity: 0 });
+  gsap.set(".im-plan2 .old", { opacity: 1 });
+  gsap.set(".im-plan2 .new", { opacity: 0 });
+  gsap.set(".im-plan2 .st", { opacity: 0 });
+  const imTl = scrub(".im", { invalidateOnRefresh: true }).to({}, { duration: 10 });
+  const show = (i, at) => imTl.to(imB[i], { height: "auto", opacity: 1, duration: .6, ease: "power2.out" }, at);
+  show(0, .3); show(1, 1.2); show(2, 2); show(3, 2.9); show(4, 4); show(5, 5.2);
+  imTl.to(".im-plan2 .old", { opacity: 0, duration: .5 }, 6)
+    .to(".im-plan2 .new", { opacity: 1, duration: .5 }, 6);
+  show(6, 7);
+  imTl.to(".im-ok button", { backgroundColor: "#1f6b45", duration: .3 }, 7.5);
+  show(7, 8.2);
+  imTl.to(".im-plan2 .st", { opacity: 1, duration: .5, stagger: .3 }, 8.6);
 
   /* 4 · Rumbo: plano → muros → ambientes → grafo → ruta */
   const steps = $$(".ru-steps li");
