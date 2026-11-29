@@ -296,44 +296,52 @@ html.rm main>section{height:auto!important;margin-top:0!important}
 html.rm .pin{position:relative;height:auto;min-height:0;padding-bottom:56px}
 html.rm .hero{position:relative;height:auto;min-height:100svh}
 html.rm .sf-shot{width:min(100%,1000px);justify-self:center;aspect-ratio:1.7}
-html.rm .gr .pin{grid-template-rows:auto auto auto auto}
-html.rm .gr-stage{flex-direction:column;align-items:center;gap:36px;min-height:0;padding:28px 0 12px}
-html.rm .mac{position:relative;left:auto;top:auto;translate:none;order:0;width:min(760px,100%);height:auto;max-width:none;max-height:none;aspect-ratio:1.45}
-html.rm .phone{order:1;margin:0;height:min(520px,78svh)}
-html.rm .chat{order:2;position:relative;inset:auto;margin:0;width:min(420px,100%)}
-html.rm .beat{position:relative;inset:auto;opacity:1}
-html.rm .gr-beats{grid-template-columns:1fr;gap:16px;min-height:0}
+html.rm .gr .pin{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:none;
+  grid-template-areas:"intro" "stack" "pay" "phone" "assistant" "chat" "mac-copy" "mac";
+  gap:16px;
+}
+html.rm .gr-head{grid-area:intro;grid-template-columns:minmax(0,1fr);margin-bottom:12px}
+html.rm .gr-stack{grid-area:stack}
+html.rm .gr-stage,html.rm .gr-beats{display:contents}
+html.rm .phone,html.rm .chat,html.rm .mac{position:relative;inset:auto;margin:0;justify-self:center}
+html.rm .phone{grid-area:phone;width:min(204px,75%);height:auto;padding:0}
+html.rm .phone>img{display:block;height:auto;border-width:5px;border-radius:30px}
+html.rm .notif{top:auto;bottom:9%;padding:8px;font-size:12px}
+html.rm .notif img{width:26px;height:26px;flex:none}
+html.rm .notif b{font-size:12px}
+html.rm .chat{grid-area:chat;width:min(420px,100%)}
+html.rm .chat .a{min-height:0}
+html.rm .flow{flex-wrap:wrap;white-space:normal}
+html.rm .mac{grid-area:mac;width:min(620px,100%);height:auto;max-width:none;max-height:none;aspect-ratio:auto;translate:none}
+html.rm .mac>img,html.rm .sf-shot img{display:block}
+html.rm .sf-3d,html.rm .ph-3d,html.rm .mac-3d{display:none}
+html.rm .beat{position:static;opacity:1;padding-top:20px;border-top:1px solid #a9c2b055}
+html.rm .b1{grid-area:pay}
+html.rm .b2{grid-area:assistant}
+html.rm .b3{grid-area:mac-copy}
+@media(min-width:700px){
+  html.rm .gr .pin{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"intro intro" "stack stack" "pay assistant" "phone chat" "mac-copy mac-copy" "mac mac";
+    column-gap:32px;
+    align-items:start;
+  }
+  html.rm .phone{width:min(190px,100%)}
+  html.rm .chat{justify-self:start}
+}
 html.rm .ru-plan{min-height:0}
 html.rm .ru-plan svg{position:relative;height:auto}
 html.rm .ru-steps li{color:var(--ink)}
 html.rm .tw .pin{min-height:min(100svh,620px)}
 html.rm .tw-hint{display:none}
 html.rm .end .pin{min-height:0}
-@media(min-width:760px){
-  html.rm .gr-stage{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 0}
-  html.rm .mac{width:min(640px,62%)}
-  html.rm .phone{margin-left:-70px}
-  html.rm .chat{flex-basis:100%;margin:8px auto 0}
-}
-/* Barra superior en pantallas muy angostas */
+/* Mantiene visibles los encabezados al navegar con la barra fija. */
 .top a{white-space:nowrap}
 @media(max-width:420px){.top .clock{display:none}}
-html.rm .chat .a{min-height:0}
-
-/* Las capturas conservan su proporción en los proyectos con scroll nativo. */
-html.rm .phone{height:auto;width:min(240px,75%);aspect-ratio:786/1704}
-html.rm .phone>img,html.rm .mac>img{display:block}
-html.rm .sf-3d,html.rm .ph-3d,html.rm .mac-3d{display:none}
-html.rm .flow{flex-wrap:wrap;white-space:normal}
 html.rm main>section{scroll-margin-top:60px}
-
-@media (max-width:879px){
-  html.rm .hero{padding-top:78px}
-  html.rm .gr-stage{flex-direction:column;flex-wrap:nowrap}
-  html.rm .mac{width:100%}
-  html.rm .phone{margin:0}
-  html.rm .chat{flex-basis:auto}
-}
+@media(max-width:879px){html.rm .hero{padding-top:78px}}
 @media (max-width:440px){
   .hero-name{font-size:clamp(56px,20vw,88px)}
   .hero-side{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
