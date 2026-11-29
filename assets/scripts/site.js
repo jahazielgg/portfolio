@@ -234,7 +234,7 @@
   const paintCount = () => sfCount.textContent = fmt(Math.round(sfState.n));
   paintCount();
   gsap.timeline({ scrollTrigger: { trigger: ".sf", start: "top 60%", end: "top top", scrub: .6 } })
-    .to(sfState, { n: 2237, ease: "power2.out", onUpdate: paintCount }, 0);
+    .to(sfState, { n: 2200, ease: "power2.out", onUpdate: paintCount }, 0);
   scrub(".sf").to({}, { duration: 10 })
     .fromTo(".sf-shot", { y: () => innerHeight * .35, rotate: 3, scale: .92 }, { y: 0, rotate: -2, scale: 1, duration: 4, ease: "power2.out" }, 0)
     .to([".sf-title", ".sf-note"], { opacity: 0, y: -30, duration: 1.2, ease: "power2.in" }, 6.2)
