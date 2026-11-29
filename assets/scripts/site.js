@@ -183,6 +183,18 @@
   const typed = $(".typed"), typedText = typed ? typed.dataset.text : "";
   if (typed) typed.textContent = motion ? "" : typedText;
 
+  if (reduce && "IntersectionObserver" in window) {
+    const entries = new IntersectionObserver((items, observer) => {
+      for (const item of items) {
+        if (!item.isIntersecting) continue;
+        item.target.classList.add("compact-enter");
+        observer.unobserve(item.target);
+      }
+    }, { threshold: .15 });
+    $$(".hero-name, .sf-shot, .gr-head, .mac, .phone, .chat, .ru-plan, .hand, .tw-title, .end-big")
+      .forEach((element) => entries.observe(element));
+  }
+
   if (!motion) return;
 
   /* ── MOTOR ─────────────────────────────────────────────────── */

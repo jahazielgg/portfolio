@@ -13,11 +13,12 @@
 <link rel="preload" href="assets/fonts/ZTNature-Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/styles/site.css">
 <script>
-/* Modo "rm": sin escenas fijas ni scroll animado. Se usa con movimiento reducido y en pantallas chicas o bajas,
-   donde las escenas pegadas tiemblan y no caben. */
-(function(){var q=matchMedia("(prefers-reduced-motion: reduce), (max-width: 1099px), (max-height: 599px)");
-if(q.matches)document.documentElement.classList.add("rm");
-if(q.addEventListener)q.addEventListener("change",function(){location.reload()})})()
+/* Mantiene el modo de escena durante la visita, incluso al girar el teléfono. */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 1099px), (max-height: 599px)").matches) {
+    document.documentElement.classList.add("rm");
+  }
+})()
 </script>
 </head>
 <body>
@@ -247,7 +248,11 @@ if(q.addEventListener)q.addEventListener("change",function(){location.reload()})
 <script src="assets/scripts/vendor/lenis.min.js"></script>
 <script src="assets/scripts/site.js"></script>
 <script type="module" src="assets/scripts/twin.js"></script>
-<script type="module" src="assets/scripts/device.js"></script>
-<script type="module" src="assets/scripts/growth3d.js"></script>
+<script type="module">
+  if (!document.documentElement.classList.contains("rm")) {
+    import("./assets/scripts/device.js");
+    import("./assets/scripts/growth3d.js");
+  }
+</script>
 </body>
 </html>
