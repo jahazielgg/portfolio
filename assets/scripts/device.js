@@ -1,46 +1,19 @@
 /* Smart Finance: un iPad en 3D con la plantilla real en la pantalla.
    El modelo es procedural (no hay archivo 3D): cuerpo extruido, bisel, cámara frontal.
    GSAP lo gira con el scroll; el puntero lo inclina un poco. */
-import * as THREE from "./vendor/three.module.min.js";
+import { THREE, roundedRect, flatShape, makeEnv, makeRenderer, screenTexture } from "./lib3d.js";
 
 const wrap = document.querySelector(".sf-shot");
 const canvas = wrap && wrap.querySelector(".sf-3d");
 const reduce = document.documentElement.classList.contains("rm");
 
-function roundedRect(w, h, r) {
-  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-  s.moveTo(x + r, y);
-  s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
-  s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
-  s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
-  return s;
-}
-// Geometría plana con UV de 0 a 1, para poder poner una textura en una forma redondeada
-function flatShape(shape, w, h) {
-  const g = new THREE.ShapeGeometry(shape, 24), p = g.attributes.position, uv = g.attributes.uv;
-  for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5);
-  return g;
-}
-
 if (canvas) try {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const renderer = makeRenderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   camera.position.set(0, 0, 4.7);
 
-  // Reflejos: un entorno mínimo (franjas de luz) para que el aluminio brille en los bordes
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color("#8a8680");
-  for (const [x, y, z, w, h, c] of [[0, 4, 2, 8, 1.2, "#ffffff"], [-5, 0, 1, 1.2, 6, "#e9e4da"], [5, 1, -1, 1, 5, "#cfd6dc"]]) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
-    m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
-  }
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  scene.environment = makeEnv(renderer);
 
   scene.add(new THREE.AmbientLight(0xffffff, .5));
   const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(-3, 4, 5); scene.add(key);
@@ -61,15 +34,7 @@ if (canvas) try {
 
   // Pantalla: la plantilla de Smart Finance, recortada para llenar el panel
   const SW = W - .2, SH = H - .2;
-  const tex = new THREE.TextureLoader().load("assets/img/smart-finance.webp", (t) => { fit(t); wrap.classList.add("ready"); });
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  function fit(t) {
-    const ia = t.image.width / t.image.height, sa = SW / SH;
-    // Recorte a medida: el título "SMART FINANCE" entra completo y se pierde solo margen
-    if (ia > sa) { const w = sa / ia; t.repeat.set(w, 1); t.offset.set(.0425, 0); }
-    else { t.repeat.set(1, ia / sa); t.offset.set(0, 1 - ia / sa); }
-  }
+  const tex = screenTexture(renderer, "assets/img/smart-finance.webp", SW, SH, .0425, () => wrap.classList.add("ready"));
   const screen = new THREE.Mesh(flatShape(roundedRect(SW, SH, .035), SW, SH), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
   screen.position.z = D / 2 + .0095; ipad.add(screen);
 

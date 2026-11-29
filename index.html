@@ -82,6 +82,7 @@
 
     <div class="gr-stage">
       <div class="phone">
+        <canvas class="ph-3d" aria-hidden="true"></canvas>
         <img src="assets/img/growth-mobile.webp" alt="Growth en el iPhone: movimientos de hoy, sueldo, zapatillas, Netflix y almuerzo" width="786" height="1704">
         <div class="notif" aria-hidden="true">
           <img src="assets/img/growth-icon.png" alt="" width="40" height="40">
@@ -97,7 +98,7 @@
           <i>Aprobar con Face ID</i>
         </div>
       </div>
-      <figure class="mac"><img src="assets/img/growth-desktop.webp" alt="Growth en la Mac: balance disponible, gasto del día, últimos movimientos, próximos pagos y presupuestos" width="1440" height="900" loading="lazy"></figure>
+      <figure class="mac"><canvas class="mac-3d" aria-hidden="true"></canvas><img src="assets/img/growth-desktop.webp" alt="Growth en la Mac: balance disponible, gasto del día, últimos movimientos, próximos pagos y presupuestos" width="1440" height="900" loading="lazy"></figure>
     </div>
 
     <ol class="gr-beats">
@@ -113,6 +114,7 @@
   <div class="pin">
     <div class="ru-head">
       <h2 class="ru-title">Rumbo</h2>
+      <p class="ru-line">Un asistente para orientarte dentro de lugares grandes, como un hospital. Subes el plano y Rumbo reconoce los muros y los ambientes, arma un mapa de caminos y calcula la ruta hasta donde vas. Elige un destino y míralo.</p>
     </div>
     <div class="ru-demo">
       <div class="ru-pick" role="group" aria-label="Elige un destino">
@@ -233,5 +235,6 @@
 <script src="assets/scripts/site.js"></script>
 <script type="module" src="assets/scripts/twin.js"></script>
 <script type="module" src="assets/scripts/device.js"></script>
+<script type="module" src="assets/scripts/growth3d.js"></script>
 </body>
 </html>
