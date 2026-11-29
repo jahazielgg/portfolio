@@ -244,7 +244,7 @@
   const dim = small ? 0 : .28;
   gsap.set([".notif", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
   gsap.set(".notif", { y: -40 });
-  gsap.set(".mac", { clipPath: "inset(100% 0% 0% 0% round 14px)" });
+  gsap.set(".mac", { opacity: 0 });
   gsap.set([".b2", ".b3"], { opacity: dim });
   if (small) gsap.set(".b1", { opacity: 1 });
   const typing = { n: 0 };
@@ -262,7 +262,7 @@
     .to(".phone", small
       ? { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }
       : { x: () => { const st = $(".gr-stage").getBoundingClientRect(), ph = $(".phone"); return st.right - ph.getBoundingClientRect().right; }, duration: 1.1, ease: "expo.inOut" }, 6.8)
-    .to(".mac", { clipPath: "inset(0% 0% 0% 0% round 14px)", duration: 1.2, ease: "expo.out" }, 7.1);
+    .to(".mac", { opacity: 1, duration: .4 }, 7.1);
 
   /* 3 · Rumbo: plano → muros → ambientes → grafo → ruta */
   const steps = $$(".ru-steps li");
