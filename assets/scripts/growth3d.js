@@ -67,7 +67,7 @@ function keyboardTexture() {
 }
 function macbook(canvas, box) {
   const { renderer, scene, camera } = stage(canvas);
-  const LW = 3.04, LH = 2.0, LD = .045, BW = 3.06, BD = 2.12, BT = .075;
+  const LW = 3.04, LH = 2.0, LD = .045, BW = 3.06, BD = 1.95, BT = .075;
   const mac = new THREE.Group();
   const aluminum = new THREE.MeshStandardMaterial({ color: "#a9aab0", metalness: .92, roughness: .3 });
   const base = new THREE.Mesh(new THREE.ExtrudeGeometry(roundedRect(BW, BD, .1), { depth: BT, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 4, curveSegments: 24 }), aluminum);
@@ -95,8 +95,9 @@ function macbook(canvas, box) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const z = (BW / .8) / (2 * Math.tan(THREE.MathUtils.degToRad(15)) * camera.aspect);
-    camera.position.set(0, .35, z); camera.lookAt(0, .28, 0);
+    camera.fov = 16; // lente cerrada: la base no se ensancha tanto
+    const z = (BW / .84) / (2 * Math.tan(THREE.MathUtils.degToRad(8)) * camera.aspect);
+    camera.position.set(0, .55, z); camera.lookAt(0, .14, 0);
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(size).observe(canvas); size();
