@@ -242,7 +242,7 @@
 
   /* 2 · Growth: captura → asistente → Mac */
   const dim = small ? 0 : .28;
-  gsap.set([".notif", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
+  gsap.set([".notif", ".flow", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
   gsap.set(".notif", { y: -40 });
   gsap.set(".mac", { opacity: 0 });
   gsap.set([".b2", ".b3"], { opacity: dim });
@@ -252,6 +252,7 @@
     .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
     .to(".b1", { opacity: dim, duration: .4 }, 2.8)
     .to(".b2", { opacity: 1, duration: .4 }, 2.9)
+    .to(".flow", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 2.6)
     .to(".chat .q", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3)
     .to(".chat .a", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3.6)
     .to(typing, { n: typedText.length, duration: 1.6, onUpdate: () => typed.textContent = typedText.slice(0, Math.round(typing.n)) }, 3.9)
