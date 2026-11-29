@@ -259,24 +259,18 @@
     .to(".sf-shot", { y: () => -$(".sf-shot").offsetTop + sceneHeight() * .1, scale: 1.06, duration: 3.4, ease: "power1.inOut" }, 6.2);
 
   /* 2 · Growth: captura → asistente → Mac */
-  const dim = small ? 0 : .28;
   gsap.set([".notif", ".flow", ".chat .q", ".chat .a", ".perm"], { opacity: 0, y: 24 });
   gsap.set(".notif", { y: -40 });
   if (small) gsap.set(".mac", { opacity: 0 });
-  gsap.set([".b2", ".b3"], { opacity: dim });
-  if (small) gsap.set(".b1", { opacity: 1 });
   const typing = { n: 0 };
   const growth = scrub(".gr", { invalidateOnRefresh: true }).to({}, { duration: 10 })
     .to(".notif", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, .4)
-    .to(".b1", { opacity: dim, duration: .4 }, 2.8)
-    .to(".b2", { opacity: 1, duration: .4 }, 2.9)
     .to(".flow", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 2.6)
     .to(".chat .q", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3)
     .to(".chat .a", { opacity: 1, y: 0, duration: .6, ease: "expo.out" }, 3.6)
     .to(typing, { n: typedText.length, duration: 1.6, onUpdate: () => typed.textContent = typedText.slice(0, Math.round(typing.n)) }, 3.9)
     .to(".perm", { opacity: 1, y: 0, duration: .8, ease: "expo.out" }, 5.4)
-    .to(".b2", { opacity: dim, duration: .4 }, 6.6)
-    .to(".b3", { opacity: 1, duration: .4 }, 6.7);
+    ;
   // Escritorio: iPhone y Mac se quedan juntos en pantalla. En el móvil no cabe: el teléfono cede el sitio a la Mac.
   if (small) growth
     .to(".notif", { opacity: 0, duration: .25 }, 2.55)
@@ -285,21 +279,27 @@
     .to(".phone", { opacity: 0, scale: .92, duration: .6, ease: "power2.in" }, 6.8)
     .to(".mac", { opacity: 1, duration: .4 }, 7.1);
 
-  /* 3 · IN-Market: el recorrido completo como una conversación que avanza con el scroll */
-  const imB = $$(".im-b");
+  /* 3 · IN-Market: el recorrido completo dentro de un asistente, avanzando con el scroll */
+  const imB = $$(".im-b"), imTools = $$(".im-tool");
   gsap.set(imB, { height: 0, opacity: 0 });
   gsap.set(".im-plan2 .old", { opacity: 1 });
   gsap.set(".im-plan2 .new", { opacity: 0 });
   gsap.set(".im-plan2 .st", { opacity: 0 });
   const imTl = scrub(".im", { invalidateOnRefresh: true }).to({}, { duration: 10 });
   const show = (i, at) => imTl.to(imB[i], { height: "auto", opacity: 1, duration: .6, ease: "power2.out" }, at);
-  show(0, .3); show(1, 1.2); show(2, 2); show(3, 2.9); show(4, 4); show(5, 5.2);
-  imTl.to(".im-plan2 .old", { opacity: 0, duration: .5 }, 6)
-    .to(".im-plan2 .new", { opacity: 1, duration: .5 }, 6);
-  show(6, 7);
-  imTl.to(".im-ok button", { backgroundColor: "#1f6b45", duration: .3 }, 7.5);
-  show(7, 8.2);
-  imTl.to(".im-plan2 .st", { opacity: 1, duration: .5, stagger: .3 }, 8.6);
+  // Las herramientas giran («consultando») y pasan a hecho cuando el scroll avanza; se revierte hacia atrás.
+  const mark = (tool, at) => imTl.fromTo(tool, { "--d": 0 }, { "--d": 1, duration: .01, onUpdate: function () { tool.classList.toggle("done", this.progress() > .5); } }, at);
+  show(0, .3); show(1, 1.1); show(2, 1.9); show(3, 2.6);
+  mark(imTools[0], 3.4); mark(imTools[1], 3.9);
+  show(4, 4.6);
+  show(5, 5.6); show(6, 6.1); mark(imTools[2], 6.7);
+  imTl.to(".im-plan2 .old", { opacity: 0, duration: .5 }, 6.8)
+    .to(".im-plan2 .new", { opacity: 1, duration: .5 }, 6.8);
+  show(7, 7.6);
+  imTl.to(".im-perm .yes", { backgroundColor: "#1f6b45", duration: .3 }, 8.2);
+  show(8, 8.6);
+  mark(imTools[3], 9.2);
+  imTl.to(".im-plan2 .st", { opacity: 1, duration: .5, stagger: .3 }, 9.4);
 
   /* 4 · Rumbo: plano → muros → ambientes → grafo → ruta */
   const steps = $$(".ru-steps li");

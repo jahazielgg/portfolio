@@ -109,11 +109,6 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
       <figure class="mac"><canvas class="mac-3d" aria-hidden="true"></canvas><img src="assets/img/growth-desktop.webp" alt="Growth en la Mac: balance disponible, gasto del día, últimos movimientos, próximos pagos y presupuestos" width="1440" height="900" loading="lazy"></figure>
     </div>
 
-    <ol class="gr-beats">
-      <li class="beat b1"><b>Apple Pay</b> Un Atajo anota el gasto. No se conecta al banco.</li>
-      <li class="beat b2"><b>Claude y ChatGPT</b> Servidor MCP con OAuth 2.1. Tú apruebas cada permiso.</li>
-      <li class="beat b3"><b>Mac</b> Se vincula con un QR. Los datos viajan cifrados.</li>
-    </ol>
   </div>
 </section>
 
@@ -122,7 +117,7 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
   <div class="pin">
     <div class="im-copy">
       <h2 class="im-title">IN-Market</h2>
-      <p class="what">El comercio lo harán cada vez más agentes de IA. IN-Market es la arquitectura para que una empresa esté lista: sus ofertas y acciones se exponen como herramientas MCP, y el cliente aprueba con un mandato firmado antes de que se ejecute algo. Un prototipo de punta a punta, con proveedores simulados.</p>
+      <p class="what">Cada vez más compras las harán agentes de IA, como Claude o ChatGPT. IN-Market es la arquitectura que una empresa necesita para estar lista: expone sus ofertas y acciones como herramientas MCP, valida cada plan por código y exige un mandato firmado del cliente antes de ejecutar. Eso es lo que ofrece; el prototipo funciona de punta a punta con proveedores simulados.</p>
       <div class="im-intents">
         <p>La misma arquitectura, otras intenciones</p>
         <ul>
@@ -140,24 +135,32 @@ document.documentElement.classList.toggle("rm", matchMedia("(prefers-reduced-mot
       <a class="link" href="https://github.com/jahazielgg/jahazielgg/blob/main/showcases/in-market/README.md">Caso de estudio en GitHub</a>
     </div>
     <div class="im-stage">
-      <div class="im-chat" role="img" aria-label="Conversación de ejemplo: el cliente pide un viaje, el agente consulta ofertas, arma un plan, el cliente lo ajusta, lo aprueba y cada acción informa su resultado">
-        <div class="im-b"><p class="u">Quiero viajar a Cusco con mi pareja. Tenemos S/&nbsp;3.500</p></div>
-        <div class="im-b"><p class="a">¡Vamos a armarlo! ¿Qué fechas tienen y desde dónde salen?</p></div>
-        <div class="im-b"><p class="u">Del 16 al 19 de octubre, desde Lima</p></div>
-        <div class="im-b"><p class="sys"><span>MCP · consulta de ofertas</span>Buscando vuelos, estadías y experiencias en 3 proveedores</p></div>
-        <div class="im-b"><div class="im-plan2">
-          <p class="head"><b>Una escapada para dos</b><span class="sw ver"><span class="old">versión 1</span><span class="new">versión 2</span></span></p>
-          <ul>
-            <li><i class="lg" style="--lg:url(../logos/avianca.svg)"></i><span class="im-what"><b>Avianca</b><small class="sw"><span class="old">vuelo Lima – Cusco</span><span class="new">vuelo Lima – Cusco</span></small></span><em class="sw"><span class="old">S/ 1.180</span><span class="new">S/ 1.180</span></em><i class="st ok">Ejecutada</i></li>
-            <li><i class="lg" style="--lg:url(../logos/airbnb.svg)"></i><span class="im-what"><b>Airbnb</b><small class="sw"><span class="old">Valle Sagrado, 3 noches</span><span class="new">Centro histórico, 3 noches</span></small></span><em class="sw"><span class="old">S/ 880</span><span class="new">S/ 1.150</span></em><i class="st mid">Derivada al proveedor</i></li>
-            <li><i class="lg" style="--lg:url(../logos/expedia.svg)"></i><span class="im-what"><b>Expedia</b><small class="sw"><span class="old">experiencias seleccionadas</span><span class="new">experiencias seleccionadas</span></small></span><em class="sw"><span class="old">S/ 460</span><span class="new">S/ 460</span></em><i class="st wait">Pendiente</i></li>
-          </ul>
-          <p class="total"><span>Total</span><b class="sw"><span class="old">S/ 2.520</span><span class="new">S/ 2.790</span></b><span>de S/ 3.500</span></p>
-          <p class="check"><span>Validación</span>oferta vigente, stock y presupuesto, comprobados por código</p>
-        </div></div>
-        <div class="im-b"><p class="u">Prefiero algo cerca del centro</p></div>
-        <div class="im-b"><div class="im-ok"><button type="button" tabindex="-1">Aprobar plan</button><p class="sys seal"><span>Mandato firmado</span>Ed25519, versión 2. Solo cubre lo que aprobaste</p></div></div>
-        <div class="im-b"><p class="sys"><span>MCP · ejecución</span>Cada acción informa su resultado: nada se da por pagado si el proveedor no lo confirmó</p></div>
+      <div class="im-win" role="img" aria-label="Conversación de ejemplo en un asistente: el cliente pide un viaje, el asistente consulta las herramientas de IN-Market, arma un plan, el cliente lo ajusta, autoriza la ejecución y cada acción informa su resultado">
+        <div class="im-bar"><i class="lg cl" style="--lg:url(../logos/claude.svg)"></i><span>Claude</span><small>con IN-Market conectado</small></div>
+        <div class="im-chat">
+          <div class="im-b"><p class="u">Quiero viajar a Cusco con mi pareja. Tenemos S/&nbsp;3.500</p></div>
+          <div class="im-b"><p class="a">¡Vamos a armarlo! ¿Qué fechas tienen y desde dónde salen?</p></div>
+          <div class="im-b"><p class="u">Del 16 al 19 de octubre, desde Lima</p></div>
+          <div class="im-b im-tools">
+            <div class="im-tool"><span class="state"><svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="tn"><span class="nm"><b>IN-Market</b><code>search_award_flights_by_route_and_dates</code></span><small>Lima → Cusco · 16–19 oct</small></span><i class="lg tl" style="--lg:url(../logos/avianca.svg)"></i></div>
+            <div class="im-tool"><span class="state"><svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="tn"><span class="nm"><b>IN-Market</b><code>search_hotels_by_city_and_dates</code></span><small>Cusco · 3 noches</small></span><i class="lg tl" style="--lg:url(../logos/airbnb.svg)"></i></div>
+          </div>
+          <div class="im-b"><p class="a">Armé un plan de tus S/&nbsp;3.500. Comprobé que cada oferta siga vigente, tenga stock y entre en el presupuesto.</p>
+            <div class="im-plan2">
+              <p class="head"><b>Una escapada para dos</b><span class="sw ver"><span class="old">versión 1</span><span class="new">versión 2</span></span></p>
+              <ul>
+<li><i class="lg" style="--lg:url(../logos/avianca.svg)"></i><span class="im-what"><b>Avianca</b><small class="sw"><span class="old">vuelo Lima – Cusco</span><span class="new">vuelo Lima – Cusco</span></small></span><em class="sw"><span class="old">S/ 1.180</span><span class="new">S/ 1.180</span></em><i class="st ok">Ejecutada</i></li>
+<li><i class="lg" style="--lg:url(../logos/airbnb.svg)"></i><span class="im-what"><b>Airbnb</b><small class="sw"><span class="old">Valle Sagrado, 3 noches</span><span class="new">Centro histórico, 3 noches</span></small></span><em class="sw"><span class="old">S/ 880</span><span class="new">S/ 1.150</span></em><i class="st mid">Derivada al proveedor</i></li>
+<li><i class="lg" style="--lg:url(../logos/expedia.svg)"></i><span class="im-what"><b>Expedia</b><small class="sw"><span class="old">experiencias</span><span class="new">experiencias</span></small></span><em class="sw"><span class="old">S/ 460</span><span class="new">S/ 460</span></em><i class="st wait">Pendiente</i></li>
+              </ul>
+              <p class="total"><span>Total</span><b class="sw"><span class="old">S/ 2.520</span><span class="new">S/ 2.790</span></b><span>de S/ 3.500</span></p>
+            </div>
+          </div>
+          <div class="im-b"><p class="u">Prefiero algo cerca del centro</p></div>
+          <div class="im-b im-tools"><div class="im-tool"><span class="state"><svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="tn"><span class="nm"><b>IN-Market</b><code>search_hotels_by_city_and_dates</code></span><small>Centro histórico · 3 noches</small></span><i class="lg tl" style="--lg:url(../logos/airbnb.svg)"></i></div></div>
+          <div class="im-b"><div class="im-perm"><p><b>Claude quiere ejecutar este plan en IN-Market</b></p><p class="sub">Mandato firmado con Ed25519, versión 2. Solo cubre el vuelo, la estadía y las experiencias que ves arriba.</p><div class="btns"><span class="no">Denegar</span><span class="yes">Permitir</span></div></div></div>
+          <div class="im-b im-tools"><div class="im-tool"><span class="state"><svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/></svg><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></span><span class="tn"><span class="nm"><b>IN-Market</b><code>execute_plan</code></span><small>cada acción informa su resultado</small></span></div></div>
+        </div>
       </div>
       <p class="im-fine">Ejemplo con datos simulados: precios, clientes y proveedores no son reales. Las marcas pertenecen a sus titulares.</p>
     </div>
