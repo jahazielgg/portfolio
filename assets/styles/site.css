@@ -319,3 +319,30 @@ html.rm .end .pin{min-height:0}
 .top a{white-space:nowrap}
 @media(max-width:420px){.top .clock{display:none}}
 html.rm .chat .a{min-height:0}
+
+/* Las capturas conservan su proporción en los proyectos con scroll nativo. */
+html.rm .phone{height:auto;width:min(240px,75%);aspect-ratio:786/1704}
+html.rm .phone>img,html.rm .mac>img{display:block}
+html.rm .sf-3d,html.rm .ph-3d,html.rm .mac-3d{display:none}
+html.rm .flow{flex-wrap:wrap;white-space:normal}
+html.rm main>section{scroll-margin-top:60px}
+
+@media (max-width:879px){
+  html.rm .hero{padding-top:78px}
+  html.rm .gr-stage{flex-direction:column;flex-wrap:nowrap}
+  html.rm .mac{width:100%}
+  html.rm .phone{margin:0}
+  html.rm .chat{flex-basis:auto}
+}
+@media (max-width:440px){
+  .hero-name{font-size:clamp(56px,20vw,88px)}
+  .hero-side{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .me-photo{max-width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.rm .compact-enter{animation:compact-enter 480ms var(--ease) both}
+}
+@keyframes compact-enter{
+  from{opacity:.55;translate:0 12px}
+  to{opacity:1;translate:0 0}
+}
