@@ -121,15 +121,16 @@ try {
 
     const pose = () => {
       const t = cur.t;
-      const enter = 1 - ease(t / 1.2);                        // entra inclinado y se acomoda frente a la cámara
-      const turn = small ? 0 : ease((t - 6.8) / 1.1);         // al irse a la derecha se gira hacia la Mac
-      phone.ry = -.4 * enter - .3 * turn + cur.px * .06;
-      phone.rx = .22 * enter + .05 * turn + cur.py * .04;
-      const open = ease((t - 7.0) / 1.5);                     // la tapa se abre cuando aparece la Mac
+      const enter = 1 - ease(t / 1.2);                        // el iPhone entra inclinado y se acomoda
+      const drift = small ? 0 : ease((t - 3) / 7);            // y luego sigue girando despacio mientras haces scroll
+      phone.ry = -.4 * enter - .22 * drift + cur.px * .06;
+      phone.rx = .22 * enter + cur.py * .04;
+      // Escritorio: la tapa de la Mac se abre al entrar y ya no desaparece. Móvil: aparece al final.
+      const open = small ? ease((t - 7.0) / 1.5) : ease(t / 1.4);
       mac.lid = lerp(CLOSED, OPEN, open);
-      mac.ry = -.12 + (1 - open) * .35 + cur.px * .08;
+      mac.ry = -.12 + (1 - open) * .35 + drift * .1 + cur.px * .08;
       mac.rx = .22 - cur.py * .04;
-      macCv.style.opacity = clamp((t - 6.9) / .35);
+      macCv.style.opacity = small ? clamp((t - 6.9) / .35) : clamp(t / .3);
       ph.set(phone); mc.set(mac);
     };
     const draw = () => { pose(); ph.draw(); mc.draw(); };
