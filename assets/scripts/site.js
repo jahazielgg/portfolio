@@ -15,6 +15,14 @@
   const motion = !reduce && window.gsap && window.ScrollTrigger;
   const small = matchMedia("(max-width: 879px)").matches;
 
+  /* ── Reloj de Lima ───────────────────────────────────────── */
+  const clock = $("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("es-PE", { timeZone: "America/Lima", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000);
+  }
+
   /* ── RUMBO: plano, muros, ambientes y grafo ───────────────── */
   const plan = $(".ru-plan svg");
   const W = (x0, x1, y, gaps = []) => { // muro horizontal con puertas de 60

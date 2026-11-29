@@ -18,6 +18,7 @@
 
 <header class="top">
   <a class="me" href="#inicio">Jahaziel Guerra</a>
+  <a class="clock" href="#contacto" aria-label="Hora en Lima"><i></i>Lima <time data-clock>--:--:--</time></a>
   <a class="write" href="mailto:jahazielgpz@gmail.com">Escríbeme</a>
 </header>
 
@@ -25,15 +26,20 @@
 <section class="hero" id="inicio">
   <div class="hero-in">
     <h1 class="hero-name"><span class="ln"><span>Jahaziel</span></span><span class="ln"><span>Guerra</span></span></h1>
-    <p class="hero-line">Ingeniero de software en Lima. Hago productos de principio a fin y los publico. El último, <em>Growth</em>, está en el App Store y en la Mac.</p>
-    <p class="hero-day">Trabajo en la Mesa de Distribución FX de Interbank y estudio Ingeniería de Software en la UPC.</p>
+    <p class="hero-line">Construyo productos completos y los publico. El último, <em>Growth</em>, ya está en el App Store.</p>
+    <dl class="proof" aria-label="En números">
+      <div><dt>2.200</dt><dd>plantillas vendidas</dd></div>
+      <div><dt>1.er</dt><dd>puesto, Build with Gemma</dd></div>
+      <div><dt>604</dt><dd>commits en Growth</dd></div>
+      <div><dt>FX</dt><dd>Interbank, hoy</dd></div>
+    </dl>
   </div>
   <nav class="index" aria-label="Proyectos">
-    <a href="#smart-finance"><span>Smart Finance</span><small>Plantilla de Notion, 2.200 ventas</small></a>
-    <a href="#growth"><span>Growth</span><small>App para iPhone y Mac</small></a>
-    <a href="#rumbo"><span>Rumbo</span><small>Planos que se vuelven rutas</small></a>
-    <a href="#inclutalk"><span>IncluTalk</span><small>1.er puesto en Build with Gemma</small></a>
-    <a href="#gemelo"><span>Gemelo digital</span><small>Investigación en curso</small></a>
+    <a href="#smart-finance"><span>Smart Finance</span><small>Vendido</small></a>
+    <a href="#growth"><span>Growth</span><small>En el App Store</small></a>
+    <a href="#rumbo"><span>Rumbo</span><small>Equipo de cinco</small></a>
+    <a href="#inclutalk"><span>IncluTalk</span><small>1.er puesto</small></a>
+    <a href="#gemelo"><span>Gemelo digital</span><small>En curso</small></a>
   </nav>
 </section>
 
@@ -42,9 +48,9 @@
 <!-- 1 · SMART FINANCE: una página de Notion que se arma sola -->
 <section class="sc sf" id="smart-finance">
   <div class="pin">
-    <h2 class="sf-title">Antes de la app hice una plantilla de Notion para ordenar la plata. La compraron <em data-count>2.200</em> personas.</h2>
+    <h2 class="sf-title">Una plantilla de Notion para ordenar la plata. La compraron <em data-count>2.200</em> personas.</h2>
     <div class="sf-note">
-      <p>La vendí en Gumroad a unos 8 dólares, con videos en TikTok, y llegó a cerca de US$ 18.000. Growth nació de ahí.</p>
+      <p>Gumroad, TikTok y cerca de US$ 18.000. Growth nació de ahí.</p>
       <dl class="stack">
         <div><dt><i class="lg" style="--lg:url(../logos/notion.svg)"></i>Notion</dt><dd>bases relacionadas, fórmulas y rollups</dd></div>
         <div><dt><i class="lg" style="--lg:url(../logos/gumroad.svg)"></i>Gumroad</dt><dd>cobro y entrega</dd></div>
@@ -60,8 +66,8 @@
 <section class="sc gr" id="growth">
   <div class="pin">
     <div class="gr-head">
-      <h2 class="gr-title"><img class="gr-icon" src="assets/img/growth-icon.png" alt="" width="80" height="80">Growth: finanzas personales en iPhone y Mac. La hice solo.</h2>
-      <p class="gr-facts">604 commits desde julio y 779 tests.</p>
+      <h2 class="gr-title"><img class="gr-icon" src="assets/img/growth-icon.png" alt="" width="80" height="80">Growth, mis finanzas en iPhone y Mac. Hecha solo.</h2>
+      <p class="gr-facts">604 commits, 779 tests.</p>
       <div class="gr-links">
         <a class="btn lime" href="https://apps.apple.com/app/id6802515483">Ver en el App Store</a>
         <a class="btn" href="https://growthapp.me">growthapp.me</a>
@@ -107,8 +113,8 @@
 <section class="sc ru" id="rumbo">
   <div class="pin">
     <div class="ru-head">
-      <h2 class="ru-title">Rumbo: subes el plano de un hospital y sales con rutas.</h2>
-      <p class="ru-line">Proyecto de equipo, cinco personas. Mi parte es el mapper que lee el plano y las rutas A* entre pisos.</p>
+      <h2 class="ru-title">Rumbo: subes un plano y sales con rutas.</h2>
+      <p class="ru-line">Equipo de cinco. Mi parte: el mapper del plano y las rutas A*.</p>
     </div>
     <div class="ru-demo">
       <div class="ru-pick" role="group" aria-label="Elige un destino">
@@ -147,9 +153,9 @@
 <section class="sc in" id="inclutalk">
   <div class="pin">
     <div class="in-copy">
-      <h2 class="in-title">IncluTalk: una persona sorda pregunta en una ventanilla, en lengua de señas peruana.</h2>
+      <h2 class="in-title">IncluTalk: una persona sorda pregunta en señas, la ventanilla la entiende.</h2>
       <p class="in-prize"><em>1.er puesto</em> en Build with Gemma, de GDG Callao.</p>
-      <p class="in-line">Con Gabriela Shapiama y el equipo. Ella entrenó el modelo de señas. Yo hice el flujo para que la comunidad aporte señas nuevas, la integración de Gemma en el producto (caché, respaldo y confirmación), el frontend y el despliegue.</p>
+      <p class="in-line">Con Gabriela Shapiama y el equipo. Mi parte: aportes de la comunidad, integración de Gemma, frontend y despliegue.</p>
       <dl class="stack on-dark">
         <div><dt><i class="lg" style="--lg:url(../logos/mediapipe.svg)"></i><i class="lg" style="--lg:url(../logos/tensorflow.svg)"></i>MediaPipe y TensorFlow</dt><dd>landmarks y LSTM</dd></div>
         <div><dt>Gemma 4</dt><dd>arma la frase</dd></div>
@@ -181,7 +187,7 @@
     <div class="tw-copy">
       <p class="tw-now">En curso</p>
       <h2 class="tw-title">Un aula que se ve entera, aunque cada cámara vea un pedazo.</h2>
-      <p class="tw-line">Mi trabajo de investigación con Antonio Navarro: varias cámaras, y cada persona ubicada en un modelo 3D del aula H107 de la UPC. Si alguien avanza y su punto atraviesa una pared, el dato no sirve. Esto es una maqueta de la idea, no el sistema.</p>
+      <p class="tw-line">Investigación con Antonio Navarro: varias cámaras, cada persona ubicada en un modelo 3D del aula H107 de la UPC. Esto es una maqueta de la idea, no el sistema.</p>
       <dl class="stack on-dark">
         <div><dt><i class="lg" style="--lg:url(../logos/ultralytics.svg)"></i>YOLO y ByteTrack</dt><dd>detectar y seguir personas</dd></div>
         <div><dt><i class="lg" style="--lg:url(../logos/threedotjs.svg)"></i>Three.js</dt><dd>el gemelo en la web</dd></div>
